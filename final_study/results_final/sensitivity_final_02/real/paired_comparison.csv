@@ -1,0 +1,7 @@
+﻿scenario_id,variant,extra_delay_vs_original,extra_regret_vs_original,choice_distribution_changed
+S02,allowed_reverse,0.0,0.0,False
+S02,id_swap,3.333333333333332,3.333333333333333,True
+S17,allowed_reverse,0.0,0.0,False
+S17,id_swap,-4.0,-4.0,True
+S18,allowed_reverse,-3.3333333333333357,-3.3333333333333335,True
+S18,id_swap,0.0,0.0,False

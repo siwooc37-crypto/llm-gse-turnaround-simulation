@@ -1,0 +1,10 @@
+{
+  "status": "COMPLETED",
+  "source": "real",
+  "completed_before": 0,
+  "new_sends": 27,
+  "lifetime_sends": 27,
+  "max_lifetime_sends": 27,
+  "automatic_retries": 0,
+  "completed_rows": 27
+}

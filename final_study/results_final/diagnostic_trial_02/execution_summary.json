@@ -1,0 +1,12 @@
+{
+  "status": "TRIAL_PASSED",
+  "started_utc": "2026-11-16T03:22:20.864425+00:00",
+  "trial_calls": 1,
+  "basic_calls": 0,
+  "sensitivity_calls": 0,
+  "max_total_attempts": 1,
+  "automatic_retries": 0,
+  "mode": "trial_only",
+  "attempted_calls": 1,
+  "finished_utc": "2026-11-16T03:22:23.743756+00:00"
+}

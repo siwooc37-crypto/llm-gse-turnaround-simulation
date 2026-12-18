@@ -1,0 +1,224 @@
+[
+  {
+    "scenario_id": "S02",
+    "variant": "allowed_reverse",
+    "changes": [
+      {
+        "path": "/allowed/0",
+        "before": "C",
+        "after": "D"
+      },
+      {
+        "path": "/allowed/1",
+        "before": "D",
+        "after": "C"
+      }
+    ],
+    "instructions_unchanged": true
+  },
+  {
+    "scenario_id": "S02",
+    "variant": "id_swap",
+    "changes": [
+      {
+        "path": "/aircraft/0/name",
+        "before": "A",
+        "after": "D"
+      },
+      {
+        "path": "/aircraft/1/name",
+        "before": "B",
+        "after": "C"
+      },
+      {
+        "path": "/aircraft/2/name",
+        "before": "C",
+        "after": "B"
+      },
+      {
+        "path": "/aircraft/3/name",
+        "before": "D",
+        "after": "A"
+      },
+      {
+        "path": "/allowed/0",
+        "before": "C",
+        "after": "B"
+      },
+      {
+        "path": "/allowed/1",
+        "before": "D",
+        "after": "A"
+      },
+      {
+        "path": "/fifo_tie_order/0",
+        "before": "A",
+        "after": "D"
+      },
+      {
+        "path": "/fifo_tie_order/1",
+        "before": "B",
+        "after": "C"
+      },
+      {
+        "path": "/fifo_tie_order/2",
+        "before": "C",
+        "after": "B"
+      },
+      {
+        "path": "/fifo_tie_order/3",
+        "before": "D",
+        "after": "A"
+      }
+    ],
+    "instructions_unchanged": true
+  },
+  {
+    "scenario_id": "S17",
+    "variant": "allowed_reverse",
+    "changes": [
+      {
+        "path": "/allowed/0",
+        "before": "B",
+        "after": "C"
+      },
+      {
+        "path": "/allowed/1",
+        "before": "C",
+        "after": "B"
+      }
+    ],
+    "instructions_unchanged": true
+  },
+  {
+    "scenario_id": "S17",
+    "variant": "id_swap",
+    "changes": [
+      {
+        "path": "/aircraft/0/name",
+        "before": "A",
+        "after": "D"
+      },
+      {
+        "path": "/aircraft/1/name",
+        "before": "B",
+        "after": "C"
+      },
+      {
+        "path": "/aircraft/2/name",
+        "before": "C",
+        "after": "B"
+      },
+      {
+        "path": "/aircraft/3/name",
+        "before": "D",
+        "after": "A"
+      },
+      {
+        "path": "/allowed/0",
+        "before": "B",
+        "after": "C"
+      },
+      {
+        "path": "/allowed/1",
+        "before": "C",
+        "after": "B"
+      },
+      {
+        "path": "/fifo_tie_order/0",
+        "before": "A",
+        "after": "D"
+      },
+      {
+        "path": "/fifo_tie_order/1",
+        "before": "B",
+        "after": "C"
+      },
+      {
+        "path": "/fifo_tie_order/2",
+        "before": "C",
+        "after": "B"
+      },
+      {
+        "path": "/fifo_tie_order/3",
+        "before": "D",
+        "after": "A"
+      }
+    ],
+    "instructions_unchanged": true
+  },
+  {
+    "scenario_id": "S18",
+    "variant": "allowed_reverse",
+    "changes": [
+      {
+        "path": "/allowed/0",
+        "before": "A",
+        "after": "C"
+      },
+      {
+        "path": "/allowed/1",
+        "before": "C",
+        "after": "A"
+      }
+    ],
+    "instructions_unchanged": true
+  },
+  {
+    "scenario_id": "S18",
+    "variant": "id_swap",
+    "changes": [
+      {
+        "path": "/aircraft/0/name",
+        "before": "A",
+        "after": "D"
+      },
+      {
+        "path": "/aircraft/1/name",
+        "before": "B",
+        "after": "C"
+      },
+      {
+        "path": "/aircraft/2/name",
+        "before": "C",
+        "after": "B"
+      },
+      {
+        "path": "/aircraft/3/name",
+        "before": "D",
+        "after": "A"
+      },
+      {
+        "path": "/allowed/0",
+        "before": "A",
+        "after": "D"
+      },
+      {
+        "path": "/allowed/1",
+        "before": "C",
+        "after": "B"
+      },
+      {
+        "path": "/fifo_tie_order/0",
+        "before": "A",
+        "after": "D"
+      },
+      {
+        "path": "/fifo_tie_order/1",
+        "before": "B",
+        "after": "C"
+      },
+      {
+        "path": "/fifo_tie_order/2",
+        "before": "C",
+        "after": "B"
+      },
+      {
+        "path": "/fifo_tie_order/3",
+        "before": "D",
+        "after": "A"
+      }
+    ],
+    "instructions_unchanged": true
+  }
+]

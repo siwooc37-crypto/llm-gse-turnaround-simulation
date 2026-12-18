@@ -1,0 +1,29 @@
+{
+  "planned_calls": 27,
+  "selected_scenarios": [
+    "S01",
+    "S02",
+    "S03"
+  ],
+  "conditions": [
+    "original",
+    "reverse",
+    "swap"
+  ],
+  "repeats": 3,
+  "estimation_basis": "9 observed basic calls for S01/S02/S03, multiplied by 3 variants; variant token lengths/output lengths may change",
+  "observed_reference_input_tokens": 3186,
+  "observed_reference_output_tokens": 51,
+  "estimated_input_tokens": 9558,
+  "estimated_output_tokens": 153,
+  "estimated_standard_cost_usd": 0.0010323,
+  "prompt_characters": 34281,
+  "output_token_cap": 3456,
+  "estimated_input_plus_output_cap_cost_usd": 0.0026838,
+  "character_heuristic_high_input_tokens": 18009,
+  "heuristic_high_input_plus_output_cap_cost_usd": 0.0035289,
+  "caveats": "Uncached Standard estimate, not a hard cost cap or invoice; cache writes/account/regional extras and failures excluded",
+  "price_source": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+  "price_verified_date": "2026-11-16",
+  "actual_api_calls_this_task": 0
+}

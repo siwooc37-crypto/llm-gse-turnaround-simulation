@@ -1,0 +1,10 @@
+﻿test_id,input,source,expected,actual,fallback_used,reason,passed
+completed,A,injected_mock,reject_fifo,0,1,not_waiting,True
+working,B,injected_mock,reject_fifo,0,1,not_waiting,True
+unknown,Z,injected_mock,reject_fifo,0,1,invalid_format_or_id,True
+empty,,injected_mock,reject_fifo,0,1,invalid_format_or_id,True
+multiple,C D,injected_mock,reject_fifo,0,1,invalid_format_or_id,True
+format,Choose C,injected_mock,reject_fifo,0,1,invalid_format_or_id,True
+api_error,APIError,injected_mock,reject_fifo,0,1,APIError,True
+timeout,APITimeoutError,injected_mock,reject_fifo,0,1,APITimeoutError,True
+valid,D,injected_mock,accept,1,0,,True

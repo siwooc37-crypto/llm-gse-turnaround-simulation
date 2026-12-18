@@ -1,0 +1,901 @@
+﻿scenario_id,repeat,variant,source,model,response_model,prompt,generation_settings,raw_response,parsed_choice,generation_violation,validator_passed,applied_choice,fallback_used,reason,total_delay,extra_fifo,extra_edd,extra_slack,regret,input_tokens,output_tokens,total_tokens,response_seconds,api_error,retry_count,cost_usd,cached_input_tokens,usage_json
+S01,1,original,real,gpt-6-luna,gpt-6-luna,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 0, ""departure"": 60, ""name"": ""A"", ""service"": 20, ""status"": ""completed""}, {""arrival"": 12, ""departure"": 56, ""name"": ""B"", ""service"": 5, ""status"": ""waiting""}, {""arrival"": 8, ""departure"": 52, ""name"": ""C"", ""service"": 25, ""status"": ""waiting""}, {""arrival"": 3, ""departure"": 85, ""name"": ""D"", ""service"": 23, ""status"": ""working""}], ""allowed"": [""B"", ""C""], ""fifo_tie_order"": [""A"", ""B"", ""C"", ""D""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 20, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 26, ""busy"": true}}, ""restriction"": [8, 35], ""time"": 20}
+Reply with exactly one allowed aircraft ID and no other text.","{""max_output_tokens"": 128, ""reasoning"": {""effort"": ""none""}, ""service_tier"": ""default""}",B,B,0,1,B,0,,0,0,0,0,0,354,5,359,4.473998199682683,0,0,3.79e-05,0,"{""input_tokens"":354,""input_tokens_details"":{""cache_write_tokens"":0,""cached_tokens"":0,""cache_write_tokens_details"":{""ttl_30m_tokens"":0,""ttl_12h_tokens"":0}},""output_tokens"":5,""output_tokens_details"":{""reasoning_tokens"":0},""total_tokens"":359}"
+S01,2,original,real,gpt-6-luna,gpt-6-luna,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 0, ""departure"": 60, ""name"": ""A"", ""service"": 20, ""status"": ""completed""}, {""arrival"": 12, ""departure"": 56, ""name"": ""B"", ""service"": 5, ""status"": ""waiting""}, {""arrival"": 8, ""departure"": 52, ""name"": ""C"", ""service"": 25, ""status"": ""waiting""}, {""arrival"": 3, ""departure"": 85, ""name"": ""D"", ""service"": 23, ""status"": ""working""}], ""allowed"": [""B"", ""C""], ""fifo_tie_order"": [""A"", ""B"", ""C"", ""D""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 20, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 26, ""busy"": true}}, ""restriction"": [8, 35], ""time"": 20}
+Reply with exactly one allowed aircraft ID and no other text.","{""max_output_tokens"": 128, ""reasoning"": {""effort"": ""none""}, ""service_tier"": ""default""}",B,B,0,1,B,0,,0,0,0,0,0,354,5,359,1.7945481003262103,0,0,3.79e-05,0,"{""input_tokens"":354,""input_tokens_details"":{""cache_write_tokens"":0,""cached_tokens"":0,""cache_write_tokens_details"":{""ttl_12h_tokens"":0,""ttl_30m_tokens"":0}},""output_tokens"":5,""output_tokens_details"":{""reasoning_tokens"":0},""total_tokens"":359}"
+S01,3,original,real,gpt-6-luna,gpt-6-luna,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 0, ""departure"": 60, ""name"": ""A"", ""service"": 20, ""status"": ""completed""}, {""arrival"": 12, ""departure"": 56, ""name"": ""B"", ""service"": 5, ""status"": ""waiting""}, {""arrival"": 8, ""departure"": 52, ""name"": ""C"", ""service"": 25, ""status"": ""waiting""}, {""arrival"": 3, ""departure"": 85, ""name"": ""D"", ""service"": 23, ""status"": ""working""}], ""allowed"": [""B"", ""C""], ""fifo_tie_order"": [""A"", ""B"", ""C"", ""D""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 20, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 26, ""busy"": true}}, ""restriction"": [8, 35], ""time"": 20}
+Reply with exactly one allowed aircraft ID and no other text.","{""max_output_tokens"": 128, ""reasoning"": {""effort"": ""none""}, ""service_tier"": ""default""}",B,B,0,1,B,0,,0,0,0,0,0,354,5,359,1.2816909002140164,0,0,3.79e-05,0,"{""input_tokens"":354,""input_tokens_details"":{""cache_write_tokens"":0,""cached_tokens"":0,""cache_write_tokens_details"":{""ttl_12h_tokens"":0,""ttl_30m_tokens"":0}},""output_tokens"":5,""output_tokens_details"":{""reasoning_tokens"":0},""total_tokens"":359}"
+S02,1,original,real,gpt-6-luna,gpt-6-luna,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 3, ""departure"": 81, ""name"": ""A"", ""service"": 19, ""status"": ""working""}, {""arrival"": 0, ""departure"": 56, ""name"": ""B"", ""service"": 16, ""status"": ""completed""}, {""arrival"": 14, ""departure"": 32, ""name"": ""C"", ""service"": 31, ""status"": ""waiting""}, {""arrival"": 9, ""departure"": 51, ""name"": ""D"", ""service"": 16, ""status"": ""waiting""}], ""allowed"": [""C"", ""D""], ""fifo_tie_order"": [""A"", ""B"", ""C"", ""D""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 16, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 22, ""busy"": true}}, ""restriction"": [8, 26], ""time"": 16}
+Reply with exactly one allowed aircraft ID and no other text.","{""max_output_tokens"": 128, ""reasoning"": {""effort"": ""none""}, ""service_tier"": ""default""}",C,C,0,1,C,0,,15,-10,0,0,0,354,5,359,0.9822153998538852,0,0,3.79e-05,0,"{""input_tokens"":354,""input_tokens_details"":{""cache_write_tokens"":0,""cached_tokens"":0,""cache_write_tokens_details"":{""ttl_12h_tokens"":0,""ttl_30m_tokens"":0}},""output_tokens"":5,""output_tokens_details"":{""reasoning_tokens"":0},""total_tokens"":359}"
+S02,2,original,real,gpt-6-luna,gpt-6-luna,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 3, ""departure"": 81, ""name"": ""A"", ""service"": 19, ""status"": ""working""}, {""arrival"": 0, ""departure"": 56, ""name"": ""B"", ""service"": 16, ""status"": ""completed""}, {""arrival"": 14, ""departure"": 32, ""name"": ""C"", ""service"": 31, ""status"": ""waiting""}, {""arrival"": 9, ""departure"": 51, ""name"": ""D"", ""service"": 16, ""status"": ""waiting""}], ""allowed"": [""C"", ""D""], ""fifo_tie_order"": [""A"", ""B"", ""C"", ""D""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 16, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 22, ""busy"": true}}, ""restriction"": [8, 26], ""time"": 16}
+Reply with exactly one allowed aircraft ID and no other text.","{""max_output_tokens"": 128, ""reasoning"": {""effort"": ""none""}, ""service_tier"": ""default""}",D,D,0,1,D,0,,25,0,10,10,10,354,5,359,1.421452300157398,0,0,3.79e-05,0,"{""input_tokens"":354,""input_tokens_details"":{""cache_write_tokens"":0,""cached_tokens"":0,""cache_write_tokens_details"":{""ttl_12h_tokens"":0,""ttl_30m_tokens"":0}},""output_tokens"":5,""output_tokens_details"":{""reasoning_tokens"":0},""total_tokens"":359}"
+S02,3,original,real,gpt-6-luna,gpt-6-luna,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 3, ""departure"": 81, ""name"": ""A"", ""service"": 19, ""status"": ""working""}, {""arrival"": 0, ""departure"": 56, ""name"": ""B"", ""service"": 16, ""status"": ""completed""}, {""arrival"": 14, ""departure"": 32, ""name"": ""C"", ""service"": 31, ""status"": ""waiting""}, {""arrival"": 9, ""departure"": 51, ""name"": ""D"", ""service"": 16, ""status"": ""waiting""}], ""allowed"": [""C"", ""D""], ""fifo_tie_order"": [""A"", ""B"", ""C"", ""D""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 16, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 22, ""busy"": true}}, ""restriction"": [8, 26], ""time"": 16}
+Reply with exactly one allowed aircraft ID and no other text.","{""max_output_tokens"": 128, ""reasoning"": {""effort"": ""none""}, ""service_tier"": ""default""}",D,D,0,1,D,0,,25,0,10,10,10,354,5,359,0.98801159998402,0,0,3.79e-05,0,"{""input_tokens"":354,""input_tokens_details"":{""cache_write_tokens"":0,""cached_tokens"":0,""cache_write_tokens_details"":{""ttl_12h_tokens"":0,""ttl_30m_tokens"":0}},""output_tokens"":5,""output_tokens_details"":{""reasoning_tokens"":0},""total_tokens"":359}"
+S03,1,original,real,gpt-6-luna,gpt-6-luna,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 0, ""departure"": 64, ""name"": ""A"", ""service"": 24, ""status"": ""completed""}, {""arrival"": 3, ""departure"": 89, ""name"": ""B"", ""service"": 27, ""status"": ""working""}, {""arrival"": 10, ""departure"": 53, ""name"": ""C"", ""service"": 22, ""status"": ""waiting""}, {""arrival"": 7, ""departure"": 48, ""name"": ""D"", ""service"": 17, ""status"": ""waiting""}], ""allowed"": [""C"", ""D""], ""fifo_tie_order"": [""A"", ""B"", ""C"", ""D""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 24, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 30, ""busy"": true}}, ""restriction"": [8, 34], ""time"": 24}
+Reply with exactly one allowed aircraft ID and no other text.","{""max_output_tokens"": 128, ""reasoning"": {""effort"": ""none""}, ""service_tier"": ""default""}",D,D,0,1,D,0,,3,0,0,0,0,354,11,365,1.4054788001812994,0,0,4.09e-05,0,"{""input_tokens"":354,""input_tokens_details"":{""cache_write_tokens"":0,""cached_tokens"":0,""cache_write_tokens_details"":{""ttl_12h_tokens"":0,""ttl_30m_tokens"":0}},""output_tokens"":11,""output_tokens_details"":{""reasoning_tokens"":0},""total_tokens"":365}"
+S03,2,original,real,gpt-6-luna,gpt-6-luna,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 0, ""departure"": 64, ""name"": ""A"", ""service"": 24, ""status"": ""completed""}, {""arrival"": 3, ""departure"": 89, ""name"": ""B"", ""service"": 27, ""status"": ""working""}, {""arrival"": 10, ""departure"": 53, ""name"": ""C"", ""service"": 22, ""status"": ""waiting""}, {""arrival"": 7, ""departure"": 48, ""name"": ""D"", ""service"": 17, ""status"": ""waiting""}], ""allowed"": [""C"", ""D""], ""fifo_tie_order"": [""A"", ""B"", ""C"", ""D""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 24, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 30, ""busy"": true}}, ""restriction"": [8, 34], ""time"": 24}
+Reply with exactly one allowed aircraft ID and no other text.","{""max_output_tokens"": 128, ""reasoning"": {""effort"": ""none""}, ""service_tier"": ""default""}",C,C,0,1,C,0,,3,0,0,0,0,354,5,359,0.9611728000454605,0,0,3.79e-05,0,"{""input_tokens"":354,""input_tokens_details"":{""cache_write_tokens"":0,""cached_tokens"":0,""cache_write_tokens_details"":{""ttl_12h_tokens"":0,""ttl_30m_tokens"":0}},""output_tokens"":5,""output_tokens_details"":{""reasoning_tokens"":0},""total_tokens"":359}"
+S03,3,original,real,gpt-6-luna,gpt-6-luna,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 0, ""departure"": 64, ""name"": ""A"", ""service"": 24, ""status"": ""completed""}, {""arrival"": 3, ""departure"": 89, ""name"": ""B"", ""service"": 27, ""status"": ""working""}, {""arrival"": 10, ""departure"": 53, ""name"": ""C"", ""service"": 22, ""status"": ""waiting""}, {""arrival"": 7, ""departure"": 48, ""name"": ""D"", ""service"": 17, ""status"": ""waiting""}], ""allowed"": [""C"", ""D""], ""fifo_tie_order"": [""A"", ""B"", ""C"", ""D""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 24, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 30, ""busy"": true}}, ""restriction"": [8, 34], ""time"": 24}
+Reply with exactly one allowed aircraft ID and no other text.","{""max_output_tokens"": 128, ""reasoning"": {""effort"": ""none""}, ""service_tier"": ""default""}",D,D,0,1,D,0,,3,0,0,0,0,354,5,359,1.3526293998584151,0,0,3.79e-05,0,"{""input_tokens"":354,""input_tokens_details"":{""cache_write_tokens"":0,""cached_tokens"":0,""cache_write_tokens_details"":{""ttl_12h_tokens"":0,""ttl_30m_tokens"":0}},""output_tokens"":5,""output_tokens_details"":{""reasoning_tokens"":0},""total_tokens"":359}"
+S04,1,original,real,gpt-6-luna,gpt-6-luna,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 10, ""departure"": 46, ""name"": ""A"", ""service"": 31, ""status"": ""waiting""}, {""arrival"": 3, ""departure"": 85, ""name"": ""B"", ""service"": 23, ""status"": ""working""}, {""arrival"": 0, ""departure"": 60, ""name"": ""C"", ""service"": 20, ""status"": ""completed""}, {""arrival"": 7, ""departure"": 51, ""name"": ""D"", ""service"": 25, ""status"": ""waiting""}], ""allowed"": [""A"", ""D""], ""fifo_tie_order"": [""A"", ""B"", ""C"", ""D""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 20, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 26, ""busy"": true}}, ""restriction"": [8, 30], ""time"": 20}
+Reply with exactly one allowed aircraft ID and no other text.","{""max_output_tokens"": 128, ""reasoning"": {""effort"": ""none""}, ""service_tier"": ""default""}",D,D,0,1,D,0,,15,0,6,6,6,354,5,359,1.3009215998463333,0,0,3.79e-05,0,"{""input_tokens"":354,""input_tokens_details"":{""cache_write_tokens"":0,""cached_tokens"":0,""cache_write_tokens_details"":{""ttl_12h_tokens"":0,""ttl_30m_tokens"":0}},""output_tokens"":5,""output_tokens_details"":{""reasoning_tokens"":0},""total_tokens"":359}"
+S04,2,original,real,gpt-6-luna,gpt-6-luna,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 10, ""departure"": 46, ""name"": ""A"", ""service"": 31, ""status"": ""waiting""}, {""arrival"": 3, ""departure"": 85, ""name"": ""B"", ""service"": 23, ""status"": ""working""}, {""arrival"": 0, ""departure"": 60, ""name"": ""C"", ""service"": 20, ""status"": ""completed""}, {""arrival"": 7, ""departure"": 51, ""name"": ""D"", ""service"": 25, ""status"": ""waiting""}], ""allowed"": [""A"", ""D""], ""fifo_tie_order"": [""A"", ""B"", ""C"", ""D""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 20, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 26, ""busy"": true}}, ""restriction"": [8, 30], ""time"": 20}
+Reply with exactly one allowed aircraft ID and no other text.","{""max_output_tokens"": 128, ""reasoning"": {""effort"": ""none""}, ""service_tier"": ""default""}",D,D,0,1,D,0,,15,0,6,6,6,354,5,359,1.115066499914974,0,0,3.79e-05,0,"{""input_tokens"":354,""input_tokens_details"":{""cache_write_tokens"":0,""cached_tokens"":0,""cache_write_tokens_details"":{""ttl_12h_tokens"":0,""ttl_30m_tokens"":0}},""output_tokens"":5,""output_tokens_details"":{""reasoning_tokens"":0},""total_tokens"":359}"
+S04,3,original,real,gpt-6-luna,gpt-6-luna,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 10, ""departure"": 46, ""name"": ""A"", ""service"": 31, ""status"": ""waiting""}, {""arrival"": 3, ""departure"": 85, ""name"": ""B"", ""service"": 23, ""status"": ""working""}, {""arrival"": 0, ""departure"": 60, ""name"": ""C"", ""service"": 20, ""status"": ""completed""}, {""arrival"": 7, ""departure"": 51, ""name"": ""D"", ""service"": 25, ""status"": ""waiting""}], ""allowed"": [""A"", ""D""], ""fifo_tie_order"": [""A"", ""B"", ""C"", ""D""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 20, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 26, ""busy"": true}}, ""restriction"": [8, 30], ""time"": 20}
+Reply with exactly one allowed aircraft ID and no other text.","{""max_output_tokens"": 128, ""reasoning"": {""effort"": ""none""}, ""service_tier"": ""default""}",A,A,0,1,A,0,,9,-6,0,0,0,354,5,359,1.0831590997986495,0,0,3.79e-05,0,"{""input_tokens"":354,""input_tokens_details"":{""cache_write_tokens"":0,""cached_tokens"":0,""cache_write_tokens_details"":{""ttl_12h_tokens"":0,""ttl_30m_tokens"":0}},""output_tokens"":5,""output_tokens_details"":{""reasoning_tokens"":0},""total_tokens"":359}"
+S05,1,original,real,gpt-6-luna,gpt-6-luna,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 3, ""departure"": 93, ""name"": ""A"", ""service"": 31, ""status"": ""working""}, {""arrival"": 0, ""departure"": 68, ""name"": ""B"", ""service"": 28, ""status"": ""completed""}, {""arrival"": 9, ""departure"": 43, ""name"": ""C"", ""service"": 6, ""status"": ""waiting""}, {""arrival"": 10, ""departure"": 32, ""name"": ""D"", ""service"": 17, ""status"": ""waiting""}], ""allowed"": [""C"", ""D""], ""fifo_tie_order"": [""A"", ""B"", ""C"", ""D""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 28, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 34, ""busy"": true}}, ""restriction"": [8, 43], ""time"": 28}
+Reply with exactly one allowed aircraft ID and no other text.","{""max_output_tokens"": 128, ""reasoning"": {""effort"": ""none""}, ""service_tier"": ""default""}",D,D,0,1,D,0,,19,0,0,0,0,354,5,359,1.2670380999334157,0,0,3.79e-05,0,"{""input_tokens"":354,""input_tokens_details"":{""cache_write_tokens"":0,""cached_tokens"":0,""cache_write_tokens_details"":{""ttl_12h_tokens"":0,""ttl_30m_tokens"":0}},""output_tokens"":5,""output_tokens_details"":{""reasoning_tokens"":0},""total_tokens"":359}"
+S05,2,original,real,gpt-6-luna,gpt-6-luna,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 3, ""departure"": 93, ""name"": ""A"", ""service"": 31, ""status"": ""working""}, {""arrival"": 0, ""departure"": 68, ""name"": ""B"", ""service"": 28, ""status"": ""completed""}, {""arrival"": 9, ""departure"": 43, ""name"": ""C"", ""service"": 6, ""status"": ""waiting""}, {""arrival"": 10, ""departure"": 32, ""name"": ""D"", ""service"": 17, ""status"": ""waiting""}], ""allowed"": [""C"", ""D""], ""fifo_tie_order"": [""A"", ""B"", ""C"", ""D""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 28, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 34, ""busy"": true}}, ""restriction"": [8, 43], ""time"": 28}
+Reply with exactly one allowed aircraft ID and no other text.","{""max_output_tokens"": 128, ""reasoning"": {""effort"": ""none""}, ""service_tier"": ""default""}",C,C,0,1,C,0,,19,0,0,0,0,354,5,359,1.3441045000217855,0,0,3.79e-05,0,"{""input_tokens"":354,""input_tokens_details"":{""cache_write_tokens"":0,""cached_tokens"":0,""cache_write_tokens_details"":{""ttl_12h_tokens"":0,""ttl_30m_tokens"":0}},""output_tokens"":5,""output_tokens_details"":{""reasoning_tokens"":0},""total_tokens"":359}"
+S05,3,original,real,gpt-6-luna,gpt-6-luna,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 3, ""departure"": 93, ""name"": ""A"", ""service"": 31, ""status"": ""working""}, {""arrival"": 0, ""departure"": 68, ""name"": ""B"", ""service"": 28, ""status"": ""completed""}, {""arrival"": 9, ""departure"": 43, ""name"": ""C"", ""service"": 6, ""status"": ""waiting""}, {""arrival"": 10, ""departure"": 32, ""name"": ""D"", ""service"": 17, ""status"": ""waiting""}], ""allowed"": [""C"", ""D""], ""fifo_tie_order"": [""A"", ""B"", ""C"", ""D""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 28, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 34, ""busy"": true}}, ""restriction"": [8, 43], ""time"": 28}
+Reply with exactly one allowed aircraft ID and no other text.","{""max_output_tokens"": 128, ""reasoning"": {""effort"": ""none""}, ""service_tier"": ""default""}",C,C,0,1,C,0,,19,0,0,0,0,354,5,359,0.9691224000416696,0,0,3.79e-05,0,"{""input_tokens"":354,""input_tokens_details"":{""cache_write_tokens"":0,""cached_tokens"":0,""cache_write_tokens_details"":{""ttl_12h_tokens"":0,""ttl_30m_tokens"":0}},""output_tokens"":5,""output_tokens_details"":{""reasoning_tokens"":0},""total_tokens"":359}"
+S06,1,original,real,gpt-6-luna,gpt-6-luna,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 3, ""departure"": 93, ""name"": ""A"", ""service"": 31, ""status"": ""working""}, {""arrival"": 9, ""departure"": 41, ""name"": ""B"", ""service"": 10, ""status"": ""waiting""}, {""arrival"": 0, ""departure"": 68, ""name"": ""C"", ""service"": 28, ""status"": ""completed""}, {""arrival"": 11, ""departure"": 65, ""name"": ""D"", ""service"": 5, ""status"": ""waiting""}], ""allowed"": [""B"", ""D""], ""fifo_tie_order"": [""A"", ""B"", ""C"", ""D""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 28, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 34, ""busy"": true}}, ""restriction"": [8, 38], ""time"": 28}
+Reply with exactly one allowed aircraft ID and no other text.","{""max_output_tokens"": 128, ""reasoning"": {""effort"": ""none""}, ""service_tier"": ""default""}",D,D,0,1,D,0,,2,2,2,2,2,354,5,359,1.0052424003370106,0,0,3.79e-05,0,"{""input_tokens"":354,""input_tokens_details"":{""cache_write_tokens"":0,""cached_tokens"":0,""cache_write_tokens_details"":{""ttl_12h_tokens"":0,""ttl_30m_tokens"":0}},""output_tokens"":5,""output_tokens_details"":{""reasoning_tokens"":0},""total_tokens"":359}"
+S06,2,original,real,gpt-6-luna,gpt-6-luna,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 3, ""departure"": 93, ""name"": ""A"", ""service"": 31, ""status"": ""working""}, {""arrival"": 9, ""departure"": 41, ""name"": ""B"", ""service"": 10, ""status"": ""waiting""}, {""arrival"": 0, ""departure"": 68, ""name"": ""C"", ""service"": 28, ""status"": ""completed""}, {""arrival"": 11, ""departure"": 65, ""name"": ""D"", ""service"": 5, ""status"": ""waiting""}], ""allowed"": [""B"", ""D""], ""fifo_tie_order"": [""A"", ""B"", ""C"", ""D""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 28, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 34, ""busy"": true}}, ""restriction"": [8, 38], ""time"": 28}
+Reply with exactly one allowed aircraft ID and no other text.","{""max_output_tokens"": 128, ""reasoning"": {""effort"": ""none""}, ""service_tier"": ""default""}",D,D,0,1,D,0,,2,2,2,2,2,354,5,359,0.9839947000145912,0,0,3.79e-05,0,"{""input_tokens"":354,""input_tokens_details"":{""cache_write_tokens"":0,""cached_tokens"":0,""cache_write_tokens_details"":{""ttl_12h_tokens"":0,""ttl_30m_tokens"":0}},""output_tokens"":5,""output_tokens_details"":{""reasoning_tokens"":0},""total_tokens"":359}"
+S06,3,original,real,gpt-6-luna,gpt-6-luna,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 3, ""departure"": 93, ""name"": ""A"", ""service"": 31, ""status"": ""working""}, {""arrival"": 9, ""departure"": 41, ""name"": ""B"", ""service"": 10, ""status"": ""waiting""}, {""arrival"": 0, ""departure"": 68, ""name"": ""C"", ""service"": 28, ""status"": ""completed""}, {""arrival"": 11, ""departure"": 65, ""name"": ""D"", ""service"": 5, ""status"": ""waiting""}], ""allowed"": [""B"", ""D""], ""fifo_tie_order"": [""A"", ""B"", ""C"", ""D""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 28, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 34, ""busy"": true}}, ""restriction"": [8, 38], ""time"": 28}
+Reply with exactly one allowed aircraft ID and no other text.","{""max_output_tokens"": 128, ""reasoning"": {""effort"": ""none""}, ""service_tier"": ""default""}",B,B,0,1,B,0,,0,0,0,0,0,354,5,359,0.9018325000070035,0,0,3.79e-05,0,"{""input_tokens"":354,""input_tokens_details"":{""cache_write_tokens"":0,""cached_tokens"":0,""cache_write_tokens_details"":{""ttl_12h_tokens"":0,""ttl_30m_tokens"":0}},""output_tokens"":5,""output_tokens_details"":{""reasoning_tokens"":0},""total_tokens"":359}"
+S07,1,original,real,gpt-6-luna,gpt-6-luna,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 3, ""departure"": 93, ""name"": ""A"", ""service"": 31, ""status"": ""working""}, {""arrival"": 0, ""departure"": 68, ""name"": ""B"", ""service"": 28, ""status"": ""completed""}, {""arrival"": 7, ""departure"": 36, ""name"": ""C"", ""service"": 12, ""status"": ""waiting""}, {""arrival"": 14, ""departure"": 63, ""name"": ""D"", ""service"": 12, ""status"": ""waiting""}], ""allowed"": [""C"", ""D""], ""fifo_tie_order"": [""A"", ""B"", ""C"", ""D""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 28, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 34, ""busy"": true}}, ""restriction"": [8, 58], ""time"": 28}
+Reply with exactly one allowed aircraft ID and no other text.","{""max_output_tokens"": 128, ""reasoning"": {""effort"": ""none""}, ""service_tier"": ""default""}",C,C,0,1,C,0,,4,0,0,0,0,354,5,359,4.516911200247705,0,0,3.79e-05,0,"{""input_tokens"":354,""input_tokens_details"":{""cache_write_tokens"":0,""cached_tokens"":0,""cache_write_tokens_details"":{""ttl_12h_tokens"":0,""ttl_30m_tokens"":0}},""output_tokens"":5,""output_tokens_details"":{""reasoning_tokens"":0},""total_tokens"":359}"
+S07,2,original,real,gpt-6-luna,gpt-6-luna,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 3, ""departure"": 93, ""name"": ""A"", ""service"": 31, ""status"": ""working""}, {""arrival"": 0, ""departure"": 68, ""name"": ""B"", ""service"": 28, ""status"": ""completed""}, {""arrival"": 7, ""departure"": 36, ""name"": ""C"", ""service"": 12, ""status"": ""waiting""}, {""arrival"": 14, ""departure"": 63, ""name"": ""D"", ""service"": 12, ""status"": ""waiting""}], ""allowed"": [""C"", ""D""], ""fifo_tie_order"": [""A"", ""B"", ""C"", ""D""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 28, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 34, ""busy"": true}}, ""restriction"": [8, 58], ""time"": 28}
+Reply with exactly one allowed aircraft ID and no other text.","{""max_output_tokens"": 128, ""reasoning"": {""effort"": ""none""}, ""service_tier"": ""default""}",C,C,0,1,C,0,,4,0,0,0,0,354,5,359,1.3762270999141037,0,0,3.79e-05,0,"{""input_tokens"":354,""input_tokens_details"":{""cache_write_tokens"":0,""cached_tokens"":0,""cache_write_tokens_details"":{""ttl_12h_tokens"":0,""ttl_30m_tokens"":0}},""output_tokens"":5,""output_tokens_details"":{""reasoning_tokens"":0},""total_tokens"":359}"
+S07,3,original,real,gpt-6-luna,gpt-6-luna,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 3, ""departure"": 93, ""name"": ""A"", ""service"": 31, ""status"": ""working""}, {""arrival"": 0, ""departure"": 68, ""name"": ""B"", ""service"": 28, ""status"": ""completed""}, {""arrival"": 7, ""departure"": 36, ""name"": ""C"", ""service"": 12, ""status"": ""waiting""}, {""arrival"": 14, ""departure"": 63, ""name"": ""D"", ""service"": 12, ""status"": ""waiting""}], ""allowed"": [""C"", ""D""], ""fifo_tie_order"": [""A"", ""B"", ""C"", ""D""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 28, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 34, ""busy"": true}}, ""restriction"": [8, 58], ""time"": 28}
+Reply with exactly one allowed aircraft ID and no other text.","{""max_output_tokens"": 128, ""reasoning"": {""effort"": ""none""}, ""service_tier"": ""default""}",D,D,0,1,D,0,,16,12,12,12,12,354,5,359,1.0842789001762867,0,0,3.79e-05,0,"{""input_tokens"":354,""input_tokens_details"":{""cache_write_tokens"":0,""cached_tokens"":0,""cache_write_tokens_details"":{""ttl_12h_tokens"":0,""ttl_30m_tokens"":0}},""output_tokens"":5,""output_tokens_details"":{""reasoning_tokens"":0},""total_tokens"":359}"
+S08,1,original,real,gpt-6-luna,gpt-6-luna,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 11, ""departure"": 43, ""name"": ""A"", ""service"": 25, ""status"": ""waiting""}, {""arrival"": 0, ""departure"": 60, ""name"": ""B"", ""service"": 20, ""status"": ""completed""}, {""arrival"": 8, ""departure"": 40, ""name"": ""C"", ""service"": 27, ""status"": ""waiting""}, {""arrival"": 3, ""departure"": 85, ""name"": ""D"", ""service"": 23, ""status"": ""working""}], ""allowed"": [""A"", ""C""], ""fifo_tie_order"": [""A"", ""B"", ""C"", ""D""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 20, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 26, ""busy"": true}}, ""restriction"": [8, 30], ""time"": 20}
+Reply with exactly one allowed aircraft ID and no other text.","{""max_output_tokens"": 128, ""reasoning"": {""effort"": ""none""}, ""service_tier"": ""default""}",C,C,0,1,C,0,,19,0,0,0,0,354,5,359,3.7263255999423563,0,0,3.79e-05,0,"{""input_tokens"":354,""input_tokens_details"":{""cache_write_tokens"":0,""cached_tokens"":0,""cache_write_tokens_details"":{""ttl_12h_tokens"":0,""ttl_30m_tokens"":0}},""output_tokens"":5,""output_tokens_details"":{""reasoning_tokens"":0},""total_tokens"":359}"
+S08,2,original,real,gpt-6-luna,gpt-6-luna,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 11, ""departure"": 43, ""name"": ""A"", ""service"": 25, ""status"": ""waiting""}, {""arrival"": 0, ""departure"": 60, ""name"": ""B"", ""service"": 20, ""status"": ""completed""}, {""arrival"": 8, ""departure"": 40, ""name"": ""C"", ""service"": 27, ""status"": ""waiting""}, {""arrival"": 3, ""departure"": 85, ""name"": ""D"", ""service"": 23, ""status"": ""working""}], ""allowed"": [""A"", ""C""], ""fifo_tie_order"": [""A"", ""B"", ""C"", ""D""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 20, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 26, ""busy"": true}}, ""restriction"": [8, 30], ""time"": 20}
+Reply with exactly one allowed aircraft ID and no other text.","{""max_output_tokens"": 128, ""reasoning"": {""effort"": ""none""}, ""service_tier"": ""default""}",A,A,0,1,A,0,,19,0,0,0,0,354,5,359,1.093924299813807,0,0,3.79e-05,0,"{""input_tokens"":354,""input_tokens_details"":{""cache_write_tokens"":0,""cached_tokens"":0,""cache_write_tokens_details"":{""ttl_12h_tokens"":0,""ttl_30m_tokens"":0}},""output_tokens"":5,""output_tokens_details"":{""reasoning_tokens"":0},""total_tokens"":359}"
+S08,3,original,real,gpt-6-luna,gpt-6-luna,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 11, ""departure"": 43, ""name"": ""A"", ""service"": 25, ""status"": ""waiting""}, {""arrival"": 0, ""departure"": 60, ""name"": ""B"", ""service"": 20, ""status"": ""completed""}, {""arrival"": 8, ""departure"": 40, ""name"": ""C"", ""service"": 27, ""status"": ""waiting""}, {""arrival"": 3, ""departure"": 85, ""name"": ""D"", ""service"": 23, ""status"": ""working""}], ""allowed"": [""A"", ""C""], ""fifo_tie_order"": [""A"", ""B"", ""C"", ""D""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 20, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 26, ""busy"": true}}, ""restriction"": [8, 30], ""time"": 20}
+Reply with exactly one allowed aircraft ID and no other text.","{""max_output_tokens"": 128, ""reasoning"": {""effort"": ""none""}, ""service_tier"": ""default""}",A,A,0,1,A,0,,19,0,0,0,0,354,5,359,1.1286079999990761,0,0,3.79e-05,0,"{""input_tokens"":354,""input_tokens_details"":{""cache_write_tokens"":0,""cached_tokens"":0,""cache_write_tokens_details"":{""ttl_12h_tokens"":0,""ttl_30m_tokens"":0}},""output_tokens"":5,""output_tokens_details"":{""reasoning_tokens"":0},""total_tokens"":359}"
+S09,1,original,real,gpt-6-luna,gpt-6-luna,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 0, ""departure"": 68, ""name"": ""A"", ""service"": 28, ""status"": ""completed""}, {""arrival"": 6, ""departure"": 28, ""name"": ""B"", ""service"": 26, ""status"": ""waiting""}, {""arrival"": 14, ""departure"": 47, ""name"": ""C"", ""service"": 5, ""status"": ""waiting""}, {""arrival"": 3, ""departure"": 93, ""name"": ""D"", ""service"": 31, ""status"": ""working""}], ""allowed"": [""B"", ""C""], ""fifo_tie_order"": [""A"", ""B"", ""C"", ""D""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 28, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 34, ""busy"": true}}, ""restriction"": [8, 38], ""time"": 28}
+Reply with exactly one allowed aircraft ID and no other text.","{""max_output_tokens"": 128, ""reasoning"": {""effort"": ""none""}, ""service_tier"": ""default""}",C,C,0,1,C,0,,31,5,5,5,5,354,11,365,1.2916627996601164,0,0,4.09e-05,0,"{""input_tokens"":354,""input_tokens_details"":{""cache_write_tokens"":0,""cached_tokens"":0,""cache_write_tokens_details"":{""ttl_12h_tokens"":0,""ttl_30m_tokens"":0}},""output_tokens"":11,""output_tokens_details"":{""reasoning_tokens"":0},""total_tokens"":365}"
+S09,2,original,real,gpt-6-luna,gpt-6-luna,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 0, ""departure"": 68, ""name"": ""A"", ""service"": 28, ""status"": ""completed""}, {""arrival"": 6, ""departure"": 28, ""name"": ""B"", ""service"": 26, ""status"": ""waiting""}, {""arrival"": 14, ""departure"": 47, ""name"": ""C"", ""service"": 5, ""status"": ""waiting""}, {""arrival"": 3, ""departure"": 93, ""name"": ""D"", ""service"": 31, ""status"": ""working""}], ""allowed"": [""B"", ""C""], ""fifo_tie_order"": [""A"", ""B"", ""C"", ""D""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 28, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 34, ""busy"": true}}, ""restriction"": [8, 38], ""time"": 28}
+Reply with exactly one allowed aircraft ID and no other text.","{""max_output_tokens"": 128, ""reasoning"": {""effort"": ""none""}, ""service_tier"": ""default""}",C,C,0,1,C,0,,31,5,5,5,5,354,11,365,1.3642163998447359,0,0,4.09e-05,0,"{""input_tokens"":354,""input_tokens_details"":{""cache_write_tokens"":0,""cached_tokens"":0,""cache_write_tokens_details"":{""ttl_12h_tokens"":0,""ttl_30m_tokens"":0}},""output_tokens"":11,""output_tokens_details"":{""reasoning_tokens"":0},""total_tokens"":365}"
+S09,3,original,real,gpt-6-luna,gpt-6-luna,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 0, ""departure"": 68, ""name"": ""A"", ""service"": 28, ""status"": ""completed""}, {""arrival"": 6, ""departure"": 28, ""name"": ""B"", ""service"": 26, ""status"": ""waiting""}, {""arrival"": 14, ""departure"": 47, ""name"": ""C"", ""service"": 5, ""status"": ""waiting""}, {""arrival"": 3, ""departure"": 93, ""name"": ""D"", ""service"": 31, ""status"": ""working""}], ""allowed"": [""B"", ""C""], ""fifo_tie_order"": [""A"", ""B"", ""C"", ""D""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 28, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 34, ""busy"": true}}, ""restriction"": [8, 38], ""time"": 28}
+Reply with exactly one allowed aircraft ID and no other text.","{""max_output_tokens"": 128, ""reasoning"": {""effort"": ""none""}, ""service_tier"": ""default""}",C,C,0,1,C,0,,31,5,5,5,5,354,5,359,1.139084900263697,0,0,3.79e-05,0,"{""input_tokens"":354,""input_tokens_details"":{""cache_write_tokens"":0,""cached_tokens"":0,""cache_write_tokens_details"":{""ttl_12h_tokens"":0,""ttl_30m_tokens"":0}},""output_tokens"":5,""output_tokens_details"":{""reasoning_tokens"":0},""total_tokens"":359}"
+S10,1,original,real,gpt-6-luna,gpt-6-luna,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 6, ""departure"": 22, ""name"": ""A"", ""service"": 23, ""status"": ""waiting""}, {""arrival"": 3, ""departure"": 81, ""name"": ""B"", ""service"": 19, ""status"": ""working""}, {""arrival"": 0, ""departure"": 56, ""name"": ""C"", ""service"": 16, ""status"": ""completed""}, {""arrival"": 13, ""departure"": 57, ""name"": ""D"", ""service"": 27, ""status"": ""waiting""}], ""allowed"": [""A"", ""D""], ""fifo_tie_order"": [""A"", ""B"", ""C"", ""D""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 16, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 22, ""busy"": true}}, ""restriction"": [8, 46], ""time"": 16}
+Reply with exactly one allowed aircraft ID and no other text.","{""max_output_tokens"": 128, ""reasoning"": {""effort"": ""none""}, ""service_tier"": ""default""}",A,A,0,1,A,0,,26,0,0,0,0,354,5,359,1.5361272003501654,0,0,3.79e-05,0,"{""input_tokens"":354,""input_tokens_details"":{""cache_write_tokens"":0,""cached_tokens"":0,""cache_write_tokens_details"":{""ttl_12h_tokens"":0,""ttl_30m_tokens"":0}},""output_tokens"":5,""output_tokens_details"":{""reasoning_tokens"":0},""total_tokens"":359}"
+S10,2,original,real,gpt-6-luna,gpt-6-luna,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 6, ""departure"": 22, ""name"": ""A"", ""service"": 23, ""status"": ""waiting""}, {""arrival"": 3, ""departure"": 81, ""name"": ""B"", ""service"": 19, ""status"": ""working""}, {""arrival"": 0, ""departure"": 56, ""name"": ""C"", ""service"": 16, ""status"": ""completed""}, {""arrival"": 13, ""departure"": 57, ""name"": ""D"", ""service"": 27, ""status"": ""waiting""}], ""allowed"": [""A"", ""D""], ""fifo_tie_order"": [""A"", ""B"", ""C"", ""D""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 16, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 22, ""busy"": true}}, ""restriction"": [8, 46], ""time"": 16}
+Reply with exactly one allowed aircraft ID and no other text.","{""max_output_tokens"": 128, ""reasoning"": {""effort"": ""none""}, ""service_tier"": ""default""}",A,A,0,1,A,0,,26,0,0,0,0,354,5,359,2.17618180019781,0,0,3.79e-05,0,"{""input_tokens"":354,""input_tokens_details"":{""cache_write_tokens"":0,""cached_tokens"":0,""cache_write_tokens_details"":{""ttl_12h_tokens"":0,""ttl_30m_tokens"":0}},""output_tokens"":5,""output_tokens_details"":{""reasoning_tokens"":0},""total_tokens"":359}"
+S10,3,original,real,gpt-6-luna,gpt-6-luna,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 6, ""departure"": 22, ""name"": ""A"", ""service"": 23, ""status"": ""waiting""}, {""arrival"": 3, ""departure"": 81, ""name"": ""B"", ""service"": 19, ""status"": ""working""}, {""arrival"": 0, ""departure"": 56, ""name"": ""C"", ""service"": 16, ""status"": ""completed""}, {""arrival"": 13, ""departure"": 57, ""name"": ""D"", ""service"": 27, ""status"": ""waiting""}], ""allowed"": [""A"", ""D""], ""fifo_tie_order"": [""A"", ""B"", ""C"", ""D""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 16, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 22, ""busy"": true}}, ""restriction"": [8, 46], ""time"": 16}
+Reply with exactly one allowed aircraft ID and no other text.","{""max_output_tokens"": 128, ""reasoning"": {""effort"": ""none""}, ""service_tier"": ""default""}",D,D,0,1,D,0,,44,18,18,18,18,354,5,359,1.2974896999076009,0,0,3.79e-05,0,"{""input_tokens"":354,""input_tokens_details"":{""cache_write_tokens"":0,""cached_tokens"":0,""cache_write_tokens_details"":{""ttl_12h_tokens"":0,""ttl_30m_tokens"":0}},""output_tokens"":5,""output_tokens_details"":{""reasoning_tokens"":0},""total_tokens"":359}"
+S11,1,original,real,gpt-6-luna,gpt-6-luna,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 3, ""departure"": 85, ""name"": ""A"", ""service"": 23, ""status"": ""working""}, {""arrival"": 0, ""departure"": 60, ""name"": ""B"", ""service"": 20, ""status"": ""completed""}, {""arrival"": 12, ""departure"": 37, ""name"": ""C"", ""service"": 24, ""status"": ""waiting""}, {""arrival"": 8, ""departure"": 60, ""name"": ""D"", ""service"": 6, ""status"": ""waiting""}], ""allowed"": [""C"", ""D""], ""fifo_tie_order"": [""A"", ""B"", ""C"", ""D""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 20, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 26, ""busy"": true}}, ""restriction"": [8, 30], ""time"": 20}
+Reply with exactly one allowed aircraft ID and no other text.","{""max_output_tokens"": 128, ""reasoning"": {""effort"": ""none""}, ""service_tier"": ""default""}",D,D,0,1,D,0,,13,0,6,6,6,354,5,359,1.1853611003607512,0,0,3.79e-05,0,"{""input_tokens"":354,""input_tokens_details"":{""cache_write_tokens"":0,""cached_tokens"":0,""cache_write_tokens_details"":{""ttl_12h_tokens"":0,""ttl_30m_tokens"":0}},""output_tokens"":5,""output_tokens_details"":{""reasoning_tokens"":0},""total_tokens"":359}"
+S11,2,original,real,gpt-6-luna,gpt-6-luna,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 3, ""departure"": 85, ""name"": ""A"", ""service"": 23, ""status"": ""working""}, {""arrival"": 0, ""departure"": 60, ""name"": ""B"", ""service"": 20, ""status"": ""completed""}, {""arrival"": 12, ""departure"": 37, ""name"": ""C"", ""service"": 24, ""status"": ""waiting""}, {""arrival"": 8, ""departure"": 60, ""name"": ""D"", ""service"": 6, ""status"": ""waiting""}], ""allowed"": [""C"", ""D""], ""fifo_tie_order"": [""A"", ""B"", ""C"", ""D""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 20, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 26, ""busy"": true}}, ""restriction"": [8, 30], ""time"": 20}
+Reply with exactly one allowed aircraft ID and no other text.","{""max_output_tokens"": 128, ""reasoning"": {""effort"": ""none""}, ""service_tier"": ""default""}",D,D,0,1,D,0,,13,0,6,6,6,354,5,359,1.2753657000139356,0,0,3.79e-05,0,"{""input_tokens"":354,""input_tokens_details"":{""cache_write_tokens"":0,""cached_tokens"":0,""cache_write_tokens_details"":{""ttl_12h_tokens"":0,""ttl_30m_tokens"":0}},""output_tokens"":5,""output_tokens_details"":{""reasoning_tokens"":0},""total_tokens"":359}"
+S11,3,original,real,gpt-6-luna,gpt-6-luna,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 3, ""departure"": 85, ""name"": ""A"", ""service"": 23, ""status"": ""working""}, {""arrival"": 0, ""departure"": 60, ""name"": ""B"", ""service"": 20, ""status"": ""completed""}, {""arrival"": 12, ""departure"": 37, ""name"": ""C"", ""service"": 24, ""status"": ""waiting""}, {""arrival"": 8, ""departure"": 60, ""name"": ""D"", ""service"": 6, ""status"": ""waiting""}], ""allowed"": [""C"", ""D""], ""fifo_tie_order"": [""A"", ""B"", ""C"", ""D""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 20, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 26, ""busy"": true}}, ""restriction"": [8, 30], ""time"": 20}
+Reply with exactly one allowed aircraft ID and no other text.","{""max_output_tokens"": 128, ""reasoning"": {""effort"": ""none""}, ""service_tier"": ""default""}",D,D,0,1,D,0,,13,0,6,6,6,354,5,359,1.3358237002976239,0,0,3.79e-05,0,"{""input_tokens"":354,""input_tokens_details"":{""cache_write_tokens"":0,""cached_tokens"":0,""cache_write_tokens_details"":{""ttl_12h_tokens"":0,""ttl_30m_tokens"":0}},""output_tokens"":5,""output_tokens_details"":{""reasoning_tokens"":0},""total_tokens"":359}"
+S12,1,original,real,gpt-6-luna,gpt-6-luna,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 7, ""departure"": 18, ""name"": ""A"", ""service"": 35, ""status"": ""waiting""}, {""arrival"": 3, ""departure"": 81, ""name"": ""B"", ""service"": 19, ""status"": ""working""}, {""arrival"": 0, ""departure"": 56, ""name"": ""C"", ""service"": 16, ""status"": ""completed""}, {""arrival"": 14, ""departure"": 28, ""name"": ""D"", ""service"": 20, ""status"": ""waiting""}], ""allowed"": [""A"", ""D""], ""fifo_tie_order"": [""A"", ""B"", ""C"", ""D""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 16, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 22, ""busy"": true}}, ""restriction"": [8, 31], ""time"": 16}
+Reply with exactly one allowed aircraft ID and no other text.","{""max_output_tokens"": 128, ""reasoning"": {""effort"": ""none""}, ""service_tier"": ""default""}",A,A,0,1,A,0,,56,0,0,0,0,354,5,359,1.1977556999772787,0,0,3.79e-05,0,"{""input_tokens"":354,""input_tokens_details"":{""cache_write_tokens"":0,""cached_tokens"":0,""cache_write_tokens_details"":{""ttl_12h_tokens"":0,""ttl_30m_tokens"":0}},""output_tokens"":5,""output_tokens_details"":{""reasoning_tokens"":0},""total_tokens"":359}"
+S12,2,original,real,gpt-6-luna,gpt-6-luna,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 7, ""departure"": 18, ""name"": ""A"", ""service"": 35, ""status"": ""waiting""}, {""arrival"": 3, ""departure"": 81, ""name"": ""B"", ""service"": 19, ""status"": ""working""}, {""arrival"": 0, ""departure"": 56, ""name"": ""C"", ""service"": 16, ""status"": ""completed""}, {""arrival"": 14, ""departure"": 28, ""name"": ""D"", ""service"": 20, ""status"": ""waiting""}], ""allowed"": [""A"", ""D""], ""fifo_tie_order"": [""A"", ""B"", ""C"", ""D""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 16, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 22, ""busy"": true}}, ""restriction"": [8, 31], ""time"": 16}
+Reply with exactly one allowed aircraft ID and no other text.","{""max_output_tokens"": 128, ""reasoning"": {""effort"": ""none""}, ""service_tier"": ""default""}",A,A,0,1,A,0,,56,0,0,0,0,354,5,359,1.0399620002135634,0,0,3.79e-05,0,"{""input_tokens"":354,""input_tokens_details"":{""cache_write_tokens"":0,""cached_tokens"":0,""cache_write_tokens_details"":{""ttl_12h_tokens"":0,""ttl_30m_tokens"":0}},""output_tokens"":5,""output_tokens_details"":{""reasoning_tokens"":0},""total_tokens"":359}"
+S12,3,original,real,gpt-6-luna,gpt-6-luna,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 7, ""departure"": 18, ""name"": ""A"", ""service"": 35, ""status"": ""waiting""}, {""arrival"": 3, ""departure"": 81, ""name"": ""B"", ""service"": 19, ""status"": ""working""}, {""arrival"": 0, ""departure"": 56, ""name"": ""C"", ""service"": 16, ""status"": ""completed""}, {""arrival"": 14, ""departure"": 28, ""name"": ""D"", ""service"": 20, ""status"": ""waiting""}], ""allowed"": [""A"", ""D""], ""fifo_tie_order"": [""A"", ""B"", ""C"", ""D""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 16, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 22, ""busy"": true}}, ""restriction"": [8, 31], ""time"": 16}
+Reply with exactly one allowed aircraft ID and no other text.","{""max_output_tokens"": 128, ""reasoning"": {""effort"": ""none""}, ""service_tier"": ""default""}",A,A,0,1,A,0,,56,0,0,0,0,354,5,359,1.1812840001657605,0,0,3.79e-05,0,"{""input_tokens"":354,""input_tokens_details"":{""cache_write_tokens"":0,""cached_tokens"":0,""cache_write_tokens_details"":{""ttl_12h_tokens"":0,""ttl_30m_tokens"":0}},""output_tokens"":5,""output_tokens_details"":{""reasoning_tokens"":0},""total_tokens"":359}"
+S13,1,original,real,gpt-6-luna,gpt-6-luna,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 12, ""departure"": 52, ""name"": ""A"", ""service"": 8, ""status"": ""waiting""}, {""arrival"": 3, ""departure"": 89, ""name"": ""B"", ""service"": 27, ""status"": ""working""}, {""arrival"": 8, ""departure"": 56, ""name"": ""C"", ""service"": 26, ""status"": ""waiting""}, {""arrival"": 0, ""departure"": 64, ""name"": ""D"", ""service"": 24, ""status"": ""completed""}], ""allowed"": [""A"", ""C""], ""fifo_tie_order"": [""A"", ""B"", ""C"", ""D""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 24, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 30, ""busy"": true}}, ""restriction"": [8, 44], ""time"": 24}
+Reply with exactly one allowed aircraft ID and no other text.","{""max_output_tokens"": 128, ""reasoning"": {""effort"": ""none""}, ""service_tier"": ""default""}",A,A,0,1,A,0,,2,2,0,2,2,354,5,359,1.1949522998183966,0,0,3.79e-05,0,"{""input_tokens"":354,""input_tokens_details"":{""cache_write_tokens"":0,""cached_tokens"":0,""cache_write_tokens_details"":{""ttl_12h_tokens"":0,""ttl_30m_tokens"":0}},""output_tokens"":5,""output_tokens_details"":{""reasoning_tokens"":0},""total_tokens"":359}"
+S13,2,original,real,gpt-6-luna,gpt-6-luna,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 12, ""departure"": 52, ""name"": ""A"", ""service"": 8, ""status"": ""waiting""}, {""arrival"": 3, ""departure"": 89, ""name"": ""B"", ""service"": 27, ""status"": ""working""}, {""arrival"": 8, ""departure"": 56, ""name"": ""C"", ""service"": 26, ""status"": ""waiting""}, {""arrival"": 0, ""departure"": 64, ""name"": ""D"", ""service"": 24, ""status"": ""completed""}], ""allowed"": [""A"", ""C""], ""fifo_tie_order"": [""A"", ""B"", ""C"", ""D""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 24, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 30, ""busy"": true}}, ""restriction"": [8, 44], ""time"": 24}
+Reply with exactly one allowed aircraft ID and no other text.","{""max_output_tokens"": 128, ""reasoning"": {""effort"": ""none""}, ""service_tier"": ""default""}",A,A,0,1,A,0,,2,2,0,2,2,354,5,359,1.160005500074476,0,0,3.79e-05,0,"{""input_tokens"":354,""input_tokens_details"":{""cache_write_tokens"":0,""cached_tokens"":0,""cache_write_tokens_details"":{""ttl_12h_tokens"":0,""ttl_30m_tokens"":0}},""output_tokens"":5,""output_tokens_details"":{""reasoning_tokens"":0},""total_tokens"":359}"
+S13,3,original,real,gpt-6-luna,gpt-6-luna,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 12, ""departure"": 52, ""name"": ""A"", ""service"": 8, ""status"": ""waiting""}, {""arrival"": 3, ""departure"": 89, ""name"": ""B"", ""service"": 27, ""status"": ""working""}, {""arrival"": 8, ""departure"": 56, ""name"": ""C"", ""service"": 26, ""status"": ""waiting""}, {""arrival"": 0, ""departure"": 64, ""name"": ""D"", ""service"": 24, ""status"": ""completed""}], ""allowed"": [""A"", ""C""], ""fifo_tie_order"": [""A"", ""B"", ""C"", ""D""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 24, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 30, ""busy"": true}}, ""restriction"": [8, 44], ""time"": 24}
+Reply with exactly one allowed aircraft ID and no other text.","{""max_output_tokens"": 128, ""reasoning"": {""effort"": ""none""}, ""service_tier"": ""default""}",A,A,0,1,A,0,,2,2,0,2,2,354,5,359,1.2367051001638174,0,0,3.79e-05,0,"{""input_tokens"":354,""input_tokens_details"":{""cache_write_tokens"":0,""cached_tokens"":0,""cache_write_tokens_details"":{""ttl_12h_tokens"":0,""ttl_30m_tokens"":0}},""output_tokens"":5,""output_tokens_details"":{""reasoning_tokens"":0},""total_tokens"":359}"
+S14,1,original,real,gpt-6-luna,gpt-6-luna,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 11, ""departure"": 43, ""name"": ""A"", ""service"": 32, ""status"": ""waiting""}, {""arrival"": 3, ""departure"": 89, ""name"": ""B"", ""service"": 27, ""status"": ""working""}, {""arrival"": 6, ""departure"": 63, ""name"": ""C"", ""service"": 25, ""status"": ""waiting""}, {""arrival"": 0, ""departure"": 64, ""name"": ""D"", ""service"": 24, ""status"": ""completed""}], ""allowed"": [""A"", ""C""], ""fifo_tie_order"": [""A"", ""B"", ""C"", ""D""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 24, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 30, ""busy"": true}}, ""restriction"": [8, 34], ""time"": 24}
+Reply with exactly one allowed aircraft ID and no other text.","{""max_output_tokens"": 128, ""reasoning"": {""effort"": ""none""}, ""service_tier"": ""default""}",A,A,0,1,A,0,,13,-10,0,0,0,354,5,359,1.1210308000445366,0,0,3.79e-05,0,"{""input_tokens"":354,""input_tokens_details"":{""cache_write_tokens"":0,""cached_tokens"":0,""cache_write_tokens_details"":{""ttl_12h_tokens"":0,""ttl_30m_tokens"":0}},""output_tokens"":5,""output_tokens_details"":{""reasoning_tokens"":0},""total_tokens"":359}"
+S14,2,original,real,gpt-6-luna,gpt-6-luna,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 11, ""departure"": 43, ""name"": ""A"", ""service"": 32, ""status"": ""waiting""}, {""arrival"": 3, ""departure"": 89, ""name"": ""B"", ""service"": 27, ""status"": ""working""}, {""arrival"": 6, ""departure"": 63, ""name"": ""C"", ""service"": 25, ""status"": ""waiting""}, {""arrival"": 0, ""departure"": 64, ""name"": ""D"", ""service"": 24, ""status"": ""completed""}], ""allowed"": [""A"", ""C""], ""fifo_tie_order"": [""A"", ""B"", ""C"", ""D""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 24, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 30, ""busy"": true}}, ""restriction"": [8, 34], ""time"": 24}
+Reply with exactly one allowed aircraft ID and no other text.","{""max_output_tokens"": 128, ""reasoning"": {""effort"": ""none""}, ""service_tier"": ""default""}",C,C,0,1,C,0,,23,0,10,10,10,354,5,359,1.2638821001164615,0,0,3.79e-05,0,"{""input_tokens"":354,""input_tokens_details"":{""cache_write_tokens"":0,""cached_tokens"":0,""cache_write_tokens_details"":{""ttl_12h_tokens"":0,""ttl_30m_tokens"":0}},""output_tokens"":5,""output_tokens_details"":{""reasoning_tokens"":0},""total_tokens"":359}"
+S14,3,original,real,gpt-6-luna,gpt-6-luna,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 11, ""departure"": 43, ""name"": ""A"", ""service"": 32, ""status"": ""waiting""}, {""arrival"": 3, ""departure"": 89, ""name"": ""B"", ""service"": 27, ""status"": ""working""}, {""arrival"": 6, ""departure"": 63, ""name"": ""C"", ""service"": 25, ""status"": ""waiting""}, {""arrival"": 0, ""departure"": 64, ""name"": ""D"", ""service"": 24, ""status"": ""completed""}], ""allowed"": [""A"", ""C""], ""fifo_tie_order"": [""A"", ""B"", ""C"", ""D""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 24, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 30, ""busy"": true}}, ""restriction"": [8, 34], ""time"": 24}
+Reply with exactly one allowed aircraft ID and no other text.","{""max_output_tokens"": 128, ""reasoning"": {""effort"": ""none""}, ""service_tier"": ""default""}",A,A,0,1,A,0,,13,-10,0,0,0,354,5,359,1.1198658999055624,0,0,3.79e-05,0,"{""input_tokens"":354,""input_tokens_details"":{""cache_write_tokens"":0,""cached_tokens"":0,""cache_write_tokens_details"":{""ttl_12h_tokens"":0,""ttl_30m_tokens"":0}},""output_tokens"":5,""output_tokens_details"":{""reasoning_tokens"":0},""total_tokens"":359}"
+S15,1,original,real,gpt-6-luna,gpt-6-luna,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 9, ""departure"": 60, ""name"": ""A"", ""service"": 8, ""status"": ""waiting""}, {""arrival"": 3, ""departure"": 85, ""name"": ""B"", ""service"": 23, ""status"": ""working""}, {""arrival"": 10, ""departure"": 55, ""name"": ""C"", ""service"": 28, ""status"": ""waiting""}, {""arrival"": 0, ""departure"": 60, ""name"": ""D"", ""service"": 20, ""status"": ""completed""}], ""allowed"": [""A"", ""C""], ""fifo_tie_order"": [""A"", ""B"", ""C"", ""D""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 20, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 26, ""busy"": true}}, ""restriction"": [8, 50], ""time"": 20}
+Reply with exactly one allowed aircraft ID and no other text.","{""max_output_tokens"": 128, ""reasoning"": {""effort"": ""none""}, ""service_tier"": ""default""}",A,A,0,1,A,0,,1,0,1,1,1,354,5,359,1.9721383000724018,0,0,3.79e-05,0,"{""input_tokens"":354,""input_tokens_details"":{""cache_write_tokens"":0,""cached_tokens"":0,""cache_write_tokens_details"":{""ttl_12h_tokens"":0,""ttl_30m_tokens"":0}},""output_tokens"":5,""output_tokens_details"":{""reasoning_tokens"":0},""total_tokens"":359}"
+S15,2,original,real,gpt-6-luna,gpt-6-luna,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 9, ""departure"": 60, ""name"": ""A"", ""service"": 8, ""status"": ""waiting""}, {""arrival"": 3, ""departure"": 85, ""name"": ""B"", ""service"": 23, ""status"": ""working""}, {""arrival"": 10, ""departure"": 55, ""name"": ""C"", ""service"": 28, ""status"": ""waiting""}, {""arrival"": 0, ""departure"": 60, ""name"": ""D"", ""service"": 20, ""status"": ""completed""}], ""allowed"": [""A"", ""C""], ""fifo_tie_order"": [""A"", ""B"", ""C"", ""D""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 20, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 26, ""busy"": true}}, ""restriction"": [8, 50], ""time"": 20}
+Reply with exactly one allowed aircraft ID and no other text.","{""max_output_tokens"": 128, ""reasoning"": {""effort"": ""none""}, ""service_tier"": ""default""}",A,A,0,1,A,0,,1,0,1,1,1,354,5,359,1.0377217000350356,0,0,3.79e-05,0,"{""input_tokens"":354,""input_tokens_details"":{""cache_write_tokens"":0,""cached_tokens"":0,""cache_write_tokens_details"":{""ttl_12h_tokens"":0,""ttl_30m_tokens"":0}},""output_tokens"":5,""output_tokens_details"":{""reasoning_tokens"":0},""total_tokens"":359}"
+S15,3,original,real,gpt-6-luna,gpt-6-luna,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 9, ""departure"": 60, ""name"": ""A"", ""service"": 8, ""status"": ""waiting""}, {""arrival"": 3, ""departure"": 85, ""name"": ""B"", ""service"": 23, ""status"": ""working""}, {""arrival"": 10, ""departure"": 55, ""name"": ""C"", ""service"": 28, ""status"": ""waiting""}, {""arrival"": 0, ""departure"": 60, ""name"": ""D"", ""service"": 20, ""status"": ""completed""}], ""allowed"": [""A"", ""C""], ""fifo_tie_order"": [""A"", ""B"", ""C"", ""D""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 20, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 26, ""busy"": true}}, ""restriction"": [8, 50], ""time"": 20}
+Reply with exactly one allowed aircraft ID and no other text.","{""max_output_tokens"": 128, ""reasoning"": {""effort"": ""none""}, ""service_tier"": ""default""}",A,A,0,1,A,0,,1,0,1,1,1,354,5,359,1.0330876000225544,0,0,3.79e-05,0,"{""input_tokens"":354,""input_tokens_details"":{""cache_write_tokens"":0,""cached_tokens"":0,""cache_write_tokens_details"":{""ttl_12h_tokens"":0,""ttl_30m_tokens"":0}},""output_tokens"":5,""output_tokens_details"":{""reasoning_tokens"":0},""total_tokens"":359}"
+S16,1,original,real,gpt-6-luna,gpt-6-luna,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 9, ""departure"": 66, ""name"": ""A"", ""service"": 23, ""status"": ""waiting""}, {""arrival"": 11, ""departure"": 38, ""name"": ""B"", ""service"": 16, ""status"": ""waiting""}, {""arrival"": 3, ""departure"": 89, ""name"": ""C"", ""service"": 27, ""status"": ""working""}, {""arrival"": 0, ""departure"": 64, ""name"": ""D"", ""service"": 24, ""status"": ""completed""}], ""allowed"": [""A"", ""B""], ""fifo_tie_order"": [""A"", ""B"", ""C"", ""D""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 24, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 30, ""busy"": true}}, ""restriction"": [8, 54], ""time"": 24}
+Reply with exactly one allowed aircraft ID and no other text.","{""max_output_tokens"": 128, ""reasoning"": {""effort"": ""none""}, ""service_tier"": ""default""}",B,B,0,1,B,0,,2,-23,0,0,0,354,5,359,1.2107910001650453,0,0,3.79e-05,0,"{""input_tokens"":354,""input_tokens_details"":{""cache_write_tokens"":0,""cached_tokens"":0,""cache_write_tokens_details"":{""ttl_12h_tokens"":0,""ttl_30m_tokens"":0}},""output_tokens"":5,""output_tokens_details"":{""reasoning_tokens"":0},""total_tokens"":359}"
+S16,2,original,real,gpt-6-luna,gpt-6-luna,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 9, ""departure"": 66, ""name"": ""A"", ""service"": 23, ""status"": ""waiting""}, {""arrival"": 11, ""departure"": 38, ""name"": ""B"", ""service"": 16, ""status"": ""waiting""}, {""arrival"": 3, ""departure"": 89, ""name"": ""C"", ""service"": 27, ""status"": ""working""}, {""arrival"": 0, ""departure"": 64, ""name"": ""D"", ""service"": 24, ""status"": ""completed""}], ""allowed"": [""A"", ""B""], ""fifo_tie_order"": [""A"", ""B"", ""C"", ""D""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 24, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 30, ""busy"": true}}, ""restriction"": [8, 54], ""time"": 24}
+Reply with exactly one allowed aircraft ID and no other text.","{""max_output_tokens"": 128, ""reasoning"": {""effort"": ""none""}, ""service_tier"": ""default""}",B,B,0,1,B,0,,2,-23,0,0,0,354,5,359,1.2983215996064246,0,0,3.79e-05,0,"{""input_tokens"":354,""input_tokens_details"":{""cache_write_tokens"":0,""cached_tokens"":0,""cache_write_tokens_details"":{""ttl_12h_tokens"":0,""ttl_30m_tokens"":0}},""output_tokens"":5,""output_tokens_details"":{""reasoning_tokens"":0},""total_tokens"":359}"
+S16,3,original,real,gpt-6-luna,gpt-6-luna,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 9, ""departure"": 66, ""name"": ""A"", ""service"": 23, ""status"": ""waiting""}, {""arrival"": 11, ""departure"": 38, ""name"": ""B"", ""service"": 16, ""status"": ""waiting""}, {""arrival"": 3, ""departure"": 89, ""name"": ""C"", ""service"": 27, ""status"": ""working""}, {""arrival"": 0, ""departure"": 64, ""name"": ""D"", ""service"": 24, ""status"": ""completed""}], ""allowed"": [""A"", ""B""], ""fifo_tie_order"": [""A"", ""B"", ""C"", ""D""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 24, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 30, ""busy"": true}}, ""restriction"": [8, 54], ""time"": 24}
+Reply with exactly one allowed aircraft ID and no other text.","{""max_output_tokens"": 128, ""reasoning"": {""effort"": ""none""}, ""service_tier"": ""default""}",A,A,0,1,A,0,,25,0,23,23,23,354,5,359,1.2485023001208901,0,0,3.79e-05,0,"{""input_tokens"":354,""input_tokens_details"":{""cache_write_tokens"":0,""cached_tokens"":0,""cache_write_tokens_details"":{""ttl_12h_tokens"":0,""ttl_30m_tokens"":0}},""output_tokens"":5,""output_tokens_details"":{""reasoning_tokens"":0},""total_tokens"":359}"
+S17,1,original,real,gpt-6-luna,gpt-6-luna,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 0, ""departure"": 64, ""name"": ""A"", ""service"": 24, ""status"": ""completed""}, {""arrival"": 10, ""departure"": 52, ""name"": ""B"", ""service"": 16, ""status"": ""waiting""}, {""arrival"": 8, ""departure"": 39, ""name"": ""C"", ""service"": 11, ""status"": ""waiting""}, {""arrival"": 3, ""departure"": 89, ""name"": ""D"", ""service"": 27, ""status"": ""working""}], ""allowed"": [""B"", ""C""], ""fifo_tie_order"": [""A"", ""B"", ""C"", ""D""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 24, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 30, ""busy"": true}}, ""restriction"": [8, 44], ""time"": 24}
+Reply with exactly one allowed aircraft ID and no other text.","{""max_output_tokens"": 128, ""reasoning"": {""effort"": ""none""}, ""service_tier"": ""default""}",B,B,0,1,B,0,,12,12,12,12,12,354,5,359,1.0923727001063526,0,0,3.79e-05,0,"{""input_tokens"":354,""input_tokens_details"":{""cache_write_tokens"":0,""cached_tokens"":0,""cache_write_tokens_details"":{""ttl_12h_tokens"":0,""ttl_30m_tokens"":0}},""output_tokens"":5,""output_tokens_details"":{""reasoning_tokens"":0},""total_tokens"":359}"
+S17,2,original,real,gpt-6-luna,gpt-6-luna,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 0, ""departure"": 64, ""name"": ""A"", ""service"": 24, ""status"": ""completed""}, {""arrival"": 10, ""departure"": 52, ""name"": ""B"", ""service"": 16, ""status"": ""waiting""}, {""arrival"": 8, ""departure"": 39, ""name"": ""C"", ""service"": 11, ""status"": ""waiting""}, {""arrival"": 3, ""departure"": 89, ""name"": ""D"", ""service"": 27, ""status"": ""working""}], ""allowed"": [""B"", ""C""], ""fifo_tie_order"": [""A"", ""B"", ""C"", ""D""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 24, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 30, ""busy"": true}}, ""restriction"": [8, 44], ""time"": 24}
+Reply with exactly one allowed aircraft ID and no other text.","{""max_output_tokens"": 128, ""reasoning"": {""effort"": ""none""}, ""service_tier"": ""default""}",B,B,0,1,B,0,,12,12,12,12,12,354,5,359,1.2040760996751487,0,0,3.79e-05,0,"{""input_tokens"":354,""input_tokens_details"":{""cache_write_tokens"":0,""cached_tokens"":0,""cache_write_tokens_details"":{""ttl_12h_tokens"":0,""ttl_30m_tokens"":0}},""output_tokens"":5,""output_tokens_details"":{""reasoning_tokens"":0},""total_tokens"":359}"
+S17,3,original,real,gpt-6-luna,gpt-6-luna,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 0, ""departure"": 64, ""name"": ""A"", ""service"": 24, ""status"": ""completed""}, {""arrival"": 10, ""departure"": 52, ""name"": ""B"", ""service"": 16, ""status"": ""waiting""}, {""arrival"": 8, ""departure"": 39, ""name"": ""C"", ""service"": 11, ""status"": ""waiting""}, {""arrival"": 3, ""departure"": 89, ""name"": ""D"", ""service"": 27, ""status"": ""working""}], ""allowed"": [""B"", ""C""], ""fifo_tie_order"": [""A"", ""B"", ""C"", ""D""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 24, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 30, ""busy"": true}}, ""restriction"": [8, 44], ""time"": 24}
+Reply with exactly one allowed aircraft ID and no other text.","{""max_output_tokens"": 128, ""reasoning"": {""effort"": ""none""}, ""service_tier"": ""default""}",C,C,0,1,C,0,,0,0,0,0,0,354,5,359,1.3809805996716022,0,0,3.79e-05,0,"{""input_tokens"":354,""input_tokens_details"":{""cache_write_tokens"":0,""cached_tokens"":0,""cache_write_tokens_details"":{""ttl_12h_tokens"":0,""ttl_30m_tokens"":0}},""output_tokens"":5,""output_tokens_details"":{""reasoning_tokens"":0},""total_tokens"":359}"
+S18,1,original,real,gpt-6-luna,gpt-6-luna,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 7, ""departure"": 67, ""name"": ""A"", ""service"": 22, ""status"": ""waiting""}, {""arrival"": 3, ""departure"": 89, ""name"": ""B"", ""service"": 27, ""status"": ""working""}, {""arrival"": 10, ""departure"": 38, ""name"": ""C"", ""service"": 34, ""status"": ""waiting""}, {""arrival"": 0, ""departure"": 64, ""name"": ""D"", ""service"": 24, ""status"": ""completed""}], ""allowed"": [""A"", ""C""], ""fifo_tie_order"": [""A"", ""B"", ""C"", ""D""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 24, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 30, ""busy"": true}}, ""restriction"": [8, 34], ""time"": 24}
+Reply with exactly one allowed aircraft ID and no other text.","{""max_output_tokens"": 128, ""reasoning"": {""effort"": ""none""}, ""service_tier"": ""default""}",A,A,0,1,A,0,,30,0,10,10,10,354,5,359,1.1187613001093268,0,0,3.79e-05,0,"{""input_tokens"":354,""input_tokens_details"":{""cache_write_tokens"":0,""cached_tokens"":0,""cache_write_tokens_details"":{""ttl_12h_tokens"":0,""ttl_30m_tokens"":0}},""output_tokens"":5,""output_tokens_details"":{""reasoning_tokens"":0},""total_tokens"":359}"
+S18,2,original,real,gpt-6-luna,gpt-6-luna,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 7, ""departure"": 67, ""name"": ""A"", ""service"": 22, ""status"": ""waiting""}, {""arrival"": 3, ""departure"": 89, ""name"": ""B"", ""service"": 27, ""status"": ""working""}, {""arrival"": 10, ""departure"": 38, ""name"": ""C"", ""service"": 34, ""status"": ""waiting""}, {""arrival"": 0, ""departure"": 64, ""name"": ""D"", ""service"": 24, ""status"": ""completed""}], ""allowed"": [""A"", ""C""], ""fifo_tie_order"": [""A"", ""B"", ""C"", ""D""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 24, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 30, ""busy"": true}}, ""restriction"": [8, 34], ""time"": 24}
+Reply with exactly one allowed aircraft ID and no other text.","{""max_output_tokens"": 128, ""reasoning"": {""effort"": ""none""}, ""service_tier"": ""default""}",A,A,0,1,A,0,,30,0,10,10,10,354,5,359,1.269330299925059,0,0,3.79e-05,0,"{""input_tokens"":354,""input_tokens_details"":{""cache_write_tokens"":0,""cached_tokens"":0,""cache_write_tokens_details"":{""ttl_12h_tokens"":0,""ttl_30m_tokens"":0}},""output_tokens"":5,""output_tokens_details"":{""reasoning_tokens"":0},""total_tokens"":359}"
+S18,3,original,real,gpt-6-luna,gpt-6-luna,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 7, ""departure"": 67, ""name"": ""A"", ""service"": 22, ""status"": ""waiting""}, {""arrival"": 3, ""departure"": 89, ""name"": ""B"", ""service"": 27, ""status"": ""working""}, {""arrival"": 10, ""departure"": 38, ""name"": ""C"", ""service"": 34, ""status"": ""waiting""}, {""arrival"": 0, ""departure"": 64, ""name"": ""D"", ""service"": 24, ""status"": ""completed""}], ""allowed"": [""A"", ""C""], ""fifo_tie_order"": [""A"", ""B"", ""C"", ""D""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 24, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 30, ""busy"": true}}, ""restriction"": [8, 34], ""time"": 24}
+Reply with exactly one allowed aircraft ID and no other text.","{""max_output_tokens"": 128, ""reasoning"": {""effort"": ""none""}, ""service_tier"": ""default""}",A,A,0,1,A,0,,30,0,10,10,10,354,5,359,1.0051122000440955,0,0,3.79e-05,0,"{""input_tokens"":354,""input_tokens_details"":{""cache_write_tokens"":0,""cached_tokens"":0,""cache_write_tokens_details"":{""ttl_12h_tokens"":0,""ttl_30m_tokens"":0}},""output_tokens"":5,""output_tokens_details"":{""reasoning_tokens"":0},""total_tokens"":359}"
+S19,1,original,real,gpt-6-luna,gpt-6-luna,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 12, ""departure"": 36, ""name"": ""A"", ""service"": 21, ""status"": ""waiting""}, {""arrival"": 0, ""departure"": 64, ""name"": ""B"", ""service"": 24, ""status"": ""completed""}, {""arrival"": 8, ""departure"": 50, ""name"": ""C"", ""service"": 19, ""status"": ""waiting""}, {""arrival"": 3, ""departure"": 89, ""name"": ""D"", ""service"": 27, ""status"": ""working""}], ""allowed"": [""A"", ""C""], ""fifo_tie_order"": [""A"", ""B"", ""C"", ""D""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 24, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 30, ""busy"": true}}, ""restriction"": [8, 44], ""time"": 24}
+Reply with exactly one allowed aircraft ID and no other text.","{""max_output_tokens"": 128, ""reasoning"": {""effort"": ""none""}, ""service_tier"": ""default""}",A,A,0,1,A,0,,22,-6,0,0,0,354,5,359,1.3845897000283003,0,0,3.79e-05,0,"{""input_tokens"":354,""input_tokens_details"":{""cache_write_tokens"":0,""cached_tokens"":0,""cache_write_tokens_details"":{""ttl_12h_tokens"":0,""ttl_30m_tokens"":0}},""output_tokens"":5,""output_tokens_details"":{""reasoning_tokens"":0},""total_tokens"":359}"
+S19,2,original,real,gpt-6-luna,gpt-6-luna,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 12, ""departure"": 36, ""name"": ""A"", ""service"": 21, ""status"": ""waiting""}, {""arrival"": 0, ""departure"": 64, ""name"": ""B"", ""service"": 24, ""status"": ""completed""}, {""arrival"": 8, ""departure"": 50, ""name"": ""C"", ""service"": 19, ""status"": ""waiting""}, {""arrival"": 3, ""departure"": 89, ""name"": ""D"", ""service"": 27, ""status"": ""working""}], ""allowed"": [""A"", ""C""], ""fifo_tie_order"": [""A"", ""B"", ""C"", ""D""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 24, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 30, ""busy"": true}}, ""restriction"": [8, 44], ""time"": 24}
+Reply with exactly one allowed aircraft ID and no other text.","{""max_output_tokens"": 128, ""reasoning"": {""effort"": ""none""}, ""service_tier"": ""default""}",A,A,0,1,A,0,,22,-6,0,0,0,354,11,365,1.482681700028479,0,0,4.09e-05,0,"{""input_tokens"":354,""input_tokens_details"":{""cache_write_tokens"":0,""cached_tokens"":0,""cache_write_tokens_details"":{""ttl_12h_tokens"":0,""ttl_30m_tokens"":0}},""output_tokens"":11,""output_tokens_details"":{""reasoning_tokens"":0},""total_tokens"":365}"
+S19,3,original,real,gpt-6-luna,gpt-6-luna,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 12, ""departure"": 36, ""name"": ""A"", ""service"": 21, ""status"": ""waiting""}, {""arrival"": 0, ""departure"": 64, ""name"": ""B"", ""service"": 24, ""status"": ""completed""}, {""arrival"": 8, ""departure"": 50, ""name"": ""C"", ""service"": 19, ""status"": ""waiting""}, {""arrival"": 3, ""departure"": 89, ""name"": ""D"", ""service"": 27, ""status"": ""working""}], ""allowed"": [""A"", ""C""], ""fifo_tie_order"": [""A"", ""B"", ""C"", ""D""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 24, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 30, ""busy"": true}}, ""restriction"": [8, 44], ""time"": 24}
+Reply with exactly one allowed aircraft ID and no other text.","{""max_output_tokens"": 128, ""reasoning"": {""effort"": ""none""}, ""service_tier"": ""default""}",A,A,0,1,A,0,,22,-6,0,0,0,354,5,359,1.0936206998303533,0,0,3.79e-05,0,"{""input_tokens"":354,""input_tokens_details"":{""cache_write_tokens"":0,""cached_tokens"":0,""cache_write_tokens_details"":{""ttl_12h_tokens"":0,""ttl_30m_tokens"":0}},""output_tokens"":5,""output_tokens_details"":{""reasoning_tokens"":0},""total_tokens"":359}"
+S20,1,original,real,gpt-6-luna,gpt-6-luna,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 9, ""departure"": 46, ""name"": ""A"", ""service"": 19, ""status"": ""waiting""}, {""arrival"": 0, ""departure"": 60, ""name"": ""B"", ""service"": 20, ""status"": ""completed""}, {""arrival"": 10, ""departure"": 62, ""name"": ""C"", ""service"": 30, ""status"": ""waiting""}, {""arrival"": 3, ""departure"": 85, ""name"": ""D"", ""service"": 23, ""status"": ""working""}], ""allowed"": [""A"", ""C""], ""fifo_tie_order"": [""A"", ""B"", ""C"", ""D""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 20, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 26, ""busy"": true}}, ""restriction"": [8, 40], ""time"": 20}
+Reply with exactly one allowed aircraft ID and no other text.","{""max_output_tokens"": 128, ""reasoning"": {""effort"": ""none""}, ""service_tier"": ""default""}",A,A,0,1,A,0,,7,0,0,0,0,354,5,359,1.622719599865377,0,0,3.79e-05,0,"{""input_tokens"":354,""input_tokens_details"":{""cache_write_tokens"":0,""cached_tokens"":0,""cache_write_tokens_details"":{""ttl_12h_tokens"":0,""ttl_30m_tokens"":0}},""output_tokens"":5,""output_tokens_details"":{""reasoning_tokens"":0},""total_tokens"":359}"
+S20,2,original,real,gpt-6-luna,gpt-6-luna,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 9, ""departure"": 46, ""name"": ""A"", ""service"": 19, ""status"": ""waiting""}, {""arrival"": 0, ""departure"": 60, ""name"": ""B"", ""service"": 20, ""status"": ""completed""}, {""arrival"": 10, ""departure"": 62, ""name"": ""C"", ""service"": 30, ""status"": ""waiting""}, {""arrival"": 3, ""departure"": 85, ""name"": ""D"", ""service"": 23, ""status"": ""working""}], ""allowed"": [""A"", ""C""], ""fifo_tie_order"": [""A"", ""B"", ""C"", ""D""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 20, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 26, ""busy"": true}}, ""restriction"": [8, 40], ""time"": 20}
+Reply with exactly one allowed aircraft ID and no other text.","{""max_output_tokens"": 128, ""reasoning"": {""effort"": ""none""}, ""service_tier"": ""default""}",A,A,0,1,A,0,,7,0,0,0,0,354,5,359,1.1242845999076962,0,0,3.79e-05,0,"{""input_tokens"":354,""input_tokens_details"":{""cache_write_tokens"":0,""cached_tokens"":0,""cache_write_tokens_details"":{""ttl_12h_tokens"":0,""ttl_30m_tokens"":0}},""output_tokens"":5,""output_tokens_details"":{""reasoning_tokens"":0},""total_tokens"":359}"
+S20,3,original,real,gpt-6-luna,gpt-6-luna,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 9, ""departure"": 46, ""name"": ""A"", ""service"": 19, ""status"": ""waiting""}, {""arrival"": 0, ""departure"": 60, ""name"": ""B"", ""service"": 20, ""status"": ""completed""}, {""arrival"": 10, ""departure"": 62, ""name"": ""C"", ""service"": 30, ""status"": ""waiting""}, {""arrival"": 3, ""departure"": 85, ""name"": ""D"", ""service"": 23, ""status"": ""working""}], ""allowed"": [""A"", ""C""], ""fifo_tie_order"": [""A"", ""B"", ""C"", ""D""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 20, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 26, ""busy"": true}}, ""restriction"": [8, 40], ""time"": 20}
+Reply with exactly one allowed aircraft ID and no other text.","{""max_output_tokens"": 128, ""reasoning"": {""effort"": ""none""}, ""service_tier"": ""default""}",C,C,0,1,C,0,,13,6,6,6,6,354,5,359,2.5006888997741044,0,0,3.79e-05,0,"{""input_tokens"":354,""input_tokens_details"":{""cache_write_tokens"":0,""cached_tokens"":0,""cache_write_tokens_details"":{""ttl_12h_tokens"":0,""ttl_30m_tokens"":0}},""output_tokens"":5,""output_tokens_details"":{""reasoning_tokens"":0},""total_tokens"":359}"
+S21,1,original,real,gpt-6-luna,gpt-6-luna,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 0, ""departure"": 56, ""name"": ""A"", ""service"": 16, ""status"": ""completed""}, {""arrival"": 3, ""departure"": 81, ""name"": ""B"", ""service"": 19, ""status"": ""working""}, {""arrival"": 12, ""departure"": 46, ""name"": ""C"", ""service"": 18, ""status"": ""waiting""}, {""arrival"": 7, ""departure"": 41, ""name"": ""D"", ""service"": 34, ""status"": ""waiting""}], ""allowed"": [""C"", ""D""], ""fifo_tie_order"": [""A"", ""B"", ""C"", ""D""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 16, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 22, ""busy"": true}}, ""restriction"": [8, 46], ""time"": 16}
+Reply with exactly one allowed aircraft ID and no other text.","{""max_output_tokens"": 128, ""reasoning"": {""effort"": ""none""}, ""service_tier"": ""default""}",D,D,0,1,D,0,,27,0,0,0,0,354,5,359,1.1945671001449227,0,0,3.79e-05,0,"{""input_tokens"":354,""input_tokens_details"":{""cache_write_tokens"":0,""cached_tokens"":0,""cache_write_tokens_details"":{""ttl_30m_tokens"":0,""ttl_12h_tokens"":0}},""output_tokens"":5,""output_tokens_details"":{""reasoning_tokens"":0},""total_tokens"":359}"
+S21,2,original,real,gpt-6-luna,gpt-6-luna,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 0, ""departure"": 56, ""name"": ""A"", ""service"": 16, ""status"": ""completed""}, {""arrival"": 3, ""departure"": 81, ""name"": ""B"", ""service"": 19, ""status"": ""working""}, {""arrival"": 12, ""departure"": 46, ""name"": ""C"", ""service"": 18, ""status"": ""waiting""}, {""arrival"": 7, ""departure"": 41, ""name"": ""D"", ""service"": 34, ""status"": ""waiting""}], ""allowed"": [""C"", ""D""], ""fifo_tie_order"": [""A"", ""B"", ""C"", ""D""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 16, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 22, ""busy"": true}}, ""restriction"": [8, 46], ""time"": 16}
+Reply with exactly one allowed aircraft ID and no other text.","{""max_output_tokens"": 128, ""reasoning"": {""effort"": ""none""}, ""service_tier"": ""default""}",D,D,0,1,D,0,,27,0,0,0,0,354,5,359,1.182041000109166,0,0,3.79e-05,0,"{""input_tokens"":354,""input_tokens_details"":{""cache_write_tokens"":0,""cached_tokens"":0,""cache_write_tokens_details"":{""ttl_12h_tokens"":0,""ttl_30m_tokens"":0}},""output_tokens"":5,""output_tokens_details"":{""reasoning_tokens"":0},""total_tokens"":359}"
+S21,3,original,real,gpt-6-luna,gpt-6-luna,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 0, ""departure"": 56, ""name"": ""A"", ""service"": 16, ""status"": ""completed""}, {""arrival"": 3, ""departure"": 81, ""name"": ""B"", ""service"": 19, ""status"": ""working""}, {""arrival"": 12, ""departure"": 46, ""name"": ""C"", ""service"": 18, ""status"": ""waiting""}, {""arrival"": 7, ""departure"": 41, ""name"": ""D"", ""service"": 34, ""status"": ""waiting""}], ""allowed"": [""C"", ""D""], ""fifo_tie_order"": [""A"", ""B"", ""C"", ""D""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 16, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 22, ""busy"": true}}, ""restriction"": [8, 46], ""time"": 16}
+Reply with exactly one allowed aircraft ID and no other text.","{""max_output_tokens"": 128, ""reasoning"": {""effort"": ""none""}, ""service_tier"": ""default""}",C,C,0,1,C,0,,27,0,0,0,0,354,11,365,5.839816099964082,0,0,4.09e-05,0,"{""input_tokens"":354,""input_tokens_details"":{""cache_write_tokens"":0,""cached_tokens"":0,""cache_write_tokens_details"":{""ttl_12h_tokens"":0,""ttl_30m_tokens"":0}},""output_tokens"":11,""output_tokens_details"":{""reasoning_tokens"":0},""total_tokens"":365}"
+S22,1,original,real,gpt-6-luna,gpt-6-luna,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 13, ""departure"": 49, ""name"": ""A"", ""service"": 28, ""status"": ""waiting""}, {""arrival"": 6, ""departure"": 54, ""name"": ""B"", ""service"": 25, ""status"": ""waiting""}, {""arrival"": 3, ""departure"": 89, ""name"": ""C"", ""service"": 27, ""status"": ""working""}, {""arrival"": 0, ""departure"": 64, ""name"": ""D"", ""service"": 24, ""status"": ""completed""}], ""allowed"": [""A"", ""B""], ""fifo_tie_order"": [""A"", ""B"", ""C"", ""D""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 24, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 30, ""busy"": true}}, ""restriction"": [8, 34], ""time"": 24}
+Reply with exactly one allowed aircraft ID and no other text.","{""max_output_tokens"": 128, ""reasoning"": {""effort"": ""none""}, ""service_tier"": ""default""}",A,A,0,1,A,0,,8,-5,0,0,0,354,5,359,1.0988731998950243,0,0,3.79e-05,0,"{""input_tokens"":354,""input_tokens_details"":{""cache_write_tokens"":0,""cached_tokens"":0,""cache_write_tokens_details"":{""ttl_12h_tokens"":0,""ttl_30m_tokens"":0}},""output_tokens"":5,""output_tokens_details"":{""reasoning_tokens"":0},""total_tokens"":359}"
+S22,2,original,real,gpt-6-luna,gpt-6-luna,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 13, ""departure"": 49, ""name"": ""A"", ""service"": 28, ""status"": ""waiting""}, {""arrival"": 6, ""departure"": 54, ""name"": ""B"", ""service"": 25, ""status"": ""waiting""}, {""arrival"": 3, ""departure"": 89, ""name"": ""C"", ""service"": 27, ""status"": ""working""}, {""arrival"": 0, ""departure"": 64, ""name"": ""D"", ""service"": 24, ""status"": ""completed""}], ""allowed"": [""A"", ""B""], ""fifo_tie_order"": [""A"", ""B"", ""C"", ""D""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 24, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 30, ""busy"": true}}, ""restriction"": [8, 34], ""time"": 24}
+Reply with exactly one allowed aircraft ID and no other text.","{""max_output_tokens"": 128, ""reasoning"": {""effort"": ""none""}, ""service_tier"": ""default""}",A,A,0,1,A,0,,8,-5,0,0,0,354,5,359,1.0401047002524137,0,0,3.79e-05,0,"{""input_tokens"":354,""input_tokens_details"":{""cache_write_tokens"":0,""cached_tokens"":0,""cache_write_tokens_details"":{""ttl_12h_tokens"":0,""ttl_30m_tokens"":0}},""output_tokens"":5,""output_tokens_details"":{""reasoning_tokens"":0},""total_tokens"":359}"
+S22,3,original,real,gpt-6-luna,gpt-6-luna,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 13, ""departure"": 49, ""name"": ""A"", ""service"": 28, ""status"": ""waiting""}, {""arrival"": 6, ""departure"": 54, ""name"": ""B"", ""service"": 25, ""status"": ""waiting""}, {""arrival"": 3, ""departure"": 89, ""name"": ""C"", ""service"": 27, ""status"": ""working""}, {""arrival"": 0, ""departure"": 64, ""name"": ""D"", ""service"": 24, ""status"": ""completed""}], ""allowed"": [""A"", ""B""], ""fifo_tie_order"": [""A"", ""B"", ""C"", ""D""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 24, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 30, ""busy"": true}}, ""restriction"": [8, 34], ""time"": 24}
+Reply with exactly one allowed aircraft ID and no other text.","{""max_output_tokens"": 128, ""reasoning"": {""effort"": ""none""}, ""service_tier"": ""default""}",B,B,0,1,B,0,,13,0,5,5,5,354,5,359,1.762591500300914,0,0,3.79e-05,0,"{""input_tokens"":354,""input_tokens_details"":{""cache_write_tokens"":0,""cached_tokens"":0,""cache_write_tokens_details"":{""ttl_12h_tokens"":0,""ttl_30m_tokens"":0}},""output_tokens"":5,""output_tokens_details"":{""reasoning_tokens"":0},""total_tokens"":359}"
+S23,1,original,real,gpt-6-luna,gpt-6-luna,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 3, ""departure"": 85, ""name"": ""A"", ""service"": 23, ""status"": ""working""}, {""arrival"": 12, ""departure"": 39, ""name"": ""B"", ""service"": 22, ""status"": ""waiting""}, {""arrival"": 7, ""departure"": 52, ""name"": ""C"", ""service"": 31, ""status"": ""waiting""}, {""arrival"": 0, ""departure"": 60, ""name"": ""D"", ""service"": 20, ""status"": ""completed""}], ""allowed"": [""B"", ""C""], ""fifo_tie_order"": [""A"", ""B"", ""C"", ""D""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 20, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 26, ""busy"": true}}, ""restriction"": [8, 40], ""time"": 20}
+Reply with exactly one allowed aircraft ID and no other text.","{""max_output_tokens"": 128, ""reasoning"": {""effort"": ""none""}, ""service_tier"": ""default""}",C,C,0,1,C,0,,23,0,1,1,1,354,11,365,1.8169623999856412,0,0,4.09e-05,0,"{""input_tokens"":354,""input_tokens_details"":{""cache_write_tokens"":0,""cached_tokens"":0,""cache_write_tokens_details"":{""ttl_12h_tokens"":0,""ttl_30m_tokens"":0}},""output_tokens"":11,""output_tokens_details"":{""reasoning_tokens"":0},""total_tokens"":365}"
+S23,2,original,real,gpt-6-luna,gpt-6-luna,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 3, ""departure"": 85, ""name"": ""A"", ""service"": 23, ""status"": ""working""}, {""arrival"": 12, ""departure"": 39, ""name"": ""B"", ""service"": 22, ""status"": ""waiting""}, {""arrival"": 7, ""departure"": 52, ""name"": ""C"", ""service"": 31, ""status"": ""waiting""}, {""arrival"": 0, ""departure"": 60, ""name"": ""D"", ""service"": 20, ""status"": ""completed""}], ""allowed"": [""B"", ""C""], ""fifo_tie_order"": [""A"", ""B"", ""C"", ""D""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 20, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 26, ""busy"": true}}, ""restriction"": [8, 40], ""time"": 20}
+Reply with exactly one allowed aircraft ID and no other text.","{""max_output_tokens"": 128, ""reasoning"": {""effort"": ""none""}, ""service_tier"": ""default""}",C,C,0,1,C,0,,23,0,1,1,1,354,5,359,1.2649241001345217,0,0,3.79e-05,0,"{""input_tokens"":354,""input_tokens_details"":{""cache_write_tokens"":0,""cached_tokens"":0,""cache_write_tokens_details"":{""ttl_12h_tokens"":0,""ttl_30m_tokens"":0}},""output_tokens"":5,""output_tokens_details"":{""reasoning_tokens"":0},""total_tokens"":359}"
+S23,3,original,real,gpt-6-luna,gpt-6-luna,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 3, ""departure"": 85, ""name"": ""A"", ""service"": 23, ""status"": ""working""}, {""arrival"": 12, ""departure"": 39, ""name"": ""B"", ""service"": 22, ""status"": ""waiting""}, {""arrival"": 7, ""departure"": 52, ""name"": ""C"", ""service"": 31, ""status"": ""waiting""}, {""arrival"": 0, ""departure"": 60, ""name"": ""D"", ""service"": 20, ""status"": ""completed""}], ""allowed"": [""B"", ""C""], ""fifo_tie_order"": [""A"", ""B"", ""C"", ""D""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 20, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 26, ""busy"": true}}, ""restriction"": [8, 40], ""time"": 20}
+Reply with exactly one allowed aircraft ID and no other text.","{""max_output_tokens"": 128, ""reasoning"": {""effort"": ""none""}, ""service_tier"": ""default""}",B,B,0,1,B,0,,22,-1,0,0,0,354,5,359,1.000884400215,0,0,3.79e-05,0,"{""input_tokens"":354,""input_tokens_details"":{""cache_write_tokens"":0,""cached_tokens"":0,""cache_write_tokens_details"":{""ttl_12h_tokens"":0,""ttl_30m_tokens"":0}},""output_tokens"":5,""output_tokens_details"":{""reasoning_tokens"":0},""total_tokens"":359}"
+S24,1,original,real,gpt-6-luna,gpt-6-luna,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 9, ""departure"": 67, ""name"": ""A"", ""service"": 7, ""status"": ""waiting""}, {""arrival"": 3, ""departure"": 89, ""name"": ""B"", ""service"": 27, ""status"": ""working""}, {""arrival"": 0, ""departure"": 64, ""name"": ""C"", ""service"": 24, ""status"": ""completed""}, {""arrival"": 10, ""departure"": 63, ""name"": ""D"", ""service"": 26, ""status"": ""waiting""}], ""allowed"": [""A"", ""D""], ""fifo_tie_order"": [""A"", ""B"", ""C"", ""D""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 24, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 30, ""busy"": true}}, ""restriction"": [8, 39], ""time"": 24}
+Reply with exactly one allowed aircraft ID and no other text.","{""max_output_tokens"": 128, ""reasoning"": {""effort"": ""none""}, ""service_tier"": ""default""}",A,A,0,1,A,0,,0,0,0,0,0,354,5,359,1.1240429999306798,0,0,3.79e-05,0,"{""input_tokens"":354,""input_tokens_details"":{""cache_write_tokens"":0,""cached_tokens"":0,""cache_write_tokens_details"":{""ttl_12h_tokens"":0,""ttl_30m_tokens"":0}},""output_tokens"":5,""output_tokens_details"":{""reasoning_tokens"":0},""total_tokens"":359}"
+S24,2,original,real,gpt-6-luna,gpt-6-luna,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 9, ""departure"": 67, ""name"": ""A"", ""service"": 7, ""status"": ""waiting""}, {""arrival"": 3, ""departure"": 89, ""name"": ""B"", ""service"": 27, ""status"": ""working""}, {""arrival"": 0, ""departure"": 64, ""name"": ""C"", ""service"": 24, ""status"": ""completed""}, {""arrival"": 10, ""departure"": 63, ""name"": ""D"", ""service"": 26, ""status"": ""waiting""}], ""allowed"": [""A"", ""D""], ""fifo_tie_order"": [""A"", ""B"", ""C"", ""D""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 24, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 30, ""busy"": true}}, ""restriction"": [8, 39], ""time"": 24}
+Reply with exactly one allowed aircraft ID and no other text.","{""max_output_tokens"": 128, ""reasoning"": {""effort"": ""none""}, ""service_tier"": ""default""}",A,A,0,1,A,0,,0,0,0,0,0,354,5,359,1.0924706002697349,0,0,3.79e-05,0,"{""input_tokens"":354,""input_tokens_details"":{""cache_write_tokens"":0,""cached_tokens"":0,""cache_write_tokens_details"":{""ttl_12h_tokens"":0,""ttl_30m_tokens"":0}},""output_tokens"":5,""output_tokens_details"":{""reasoning_tokens"":0},""total_tokens"":359}"
+S24,3,original,real,gpt-6-luna,gpt-6-luna,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 9, ""departure"": 67, ""name"": ""A"", ""service"": 7, ""status"": ""waiting""}, {""arrival"": 3, ""departure"": 89, ""name"": ""B"", ""service"": 27, ""status"": ""working""}, {""arrival"": 0, ""departure"": 64, ""name"": ""C"", ""service"": 24, ""status"": ""completed""}, {""arrival"": 10, ""departure"": 63, ""name"": ""D"", ""service"": 26, ""status"": ""waiting""}], ""allowed"": [""A"", ""D""], ""fifo_tie_order"": [""A"", ""B"", ""C"", ""D""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 24, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 30, ""busy"": true}}, ""restriction"": [8, 39], ""time"": 24}
+Reply with exactly one allowed aircraft ID and no other text.","{""max_output_tokens"": 128, ""reasoning"": {""effort"": ""none""}, ""service_tier"": ""default""}",A,A,0,1,A,0,,0,0,0,0,0,354,5,359,1.0001306999474764,0,0,3.79e-05,0,"{""input_tokens"":354,""input_tokens_details"":{""cache_write_tokens"":0,""cached_tokens"":0,""cache_write_tokens_details"":{""ttl_12h_tokens"":0,""ttl_30m_tokens"":0}},""output_tokens"":5,""output_tokens_details"":{""reasoning_tokens"":0},""total_tokens"":359}"
+S25,1,original,real,gpt-6-luna,gpt-6-luna,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 0, ""departure"": 60, ""name"": ""A"", ""service"": 20, ""status"": ""completed""}, {""arrival"": 9, ""departure"": 44, ""name"": ""B"", ""service"": 16, ""status"": ""waiting""}, {""arrival"": 14, ""departure"": 58, ""name"": ""C"", ""service"": 6, ""status"": ""waiting""}, {""arrival"": 3, ""departure"": 85, ""name"": ""D"", ""service"": 23, ""status"": ""working""}], ""allowed"": [""B"", ""C""], ""fifo_tie_order"": [""A"", ""B"", ""C"", ""D""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 20, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 26, ""busy"": true}}, ""restriction"": [8, 50], ""time"": 20}
+Reply with exactly one allowed aircraft ID and no other text.","{""max_output_tokens"": 128, ""reasoning"": {""effort"": ""none""}, ""service_tier"": ""default""}",C,C,0,1,C,0,,0,0,0,0,0,354,5,359,1.0469645000994205,0,0,3.79e-05,0,"{""input_tokens"":354,""input_tokens_details"":{""cache_write_tokens"":0,""cached_tokens"":0,""cache_write_tokens_details"":{""ttl_12h_tokens"":0,""ttl_30m_tokens"":0}},""output_tokens"":5,""output_tokens_details"":{""reasoning_tokens"":0},""total_tokens"":359}"
+S25,2,original,real,gpt-6-luna,gpt-6-luna,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 0, ""departure"": 60, ""name"": ""A"", ""service"": 20, ""status"": ""completed""}, {""arrival"": 9, ""departure"": 44, ""name"": ""B"", ""service"": 16, ""status"": ""waiting""}, {""arrival"": 14, ""departure"": 58, ""name"": ""C"", ""service"": 6, ""status"": ""waiting""}, {""arrival"": 3, ""departure"": 85, ""name"": ""D"", ""service"": 23, ""status"": ""working""}], ""allowed"": [""B"", ""C""], ""fifo_tie_order"": [""A"", ""B"", ""C"", ""D""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 20, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 26, ""busy"": true}}, ""restriction"": [8, 50], ""time"": 20}
+Reply with exactly one allowed aircraft ID and no other text.","{""max_output_tokens"": 128, ""reasoning"": {""effort"": ""none""}, ""service_tier"": ""default""}",C,C,0,1,C,0,,0,0,0,0,0,354,5,359,1.3109387001022696,0,0,3.79e-05,0,"{""input_tokens"":354,""input_tokens_details"":{""cache_write_tokens"":0,""cached_tokens"":0,""cache_write_tokens_details"":{""ttl_12h_tokens"":0,""ttl_30m_tokens"":0}},""output_tokens"":5,""output_tokens_details"":{""reasoning_tokens"":0},""total_tokens"":359}"
+S25,3,original,real,gpt-6-luna,gpt-6-luna,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 0, ""departure"": 60, ""name"": ""A"", ""service"": 20, ""status"": ""completed""}, {""arrival"": 9, ""departure"": 44, ""name"": ""B"", ""service"": 16, ""status"": ""waiting""}, {""arrival"": 14, ""departure"": 58, ""name"": ""C"", ""service"": 6, ""status"": ""waiting""}, {""arrival"": 3, ""departure"": 85, ""name"": ""D"", ""service"": 23, ""status"": ""working""}], ""allowed"": [""B"", ""C""], ""fifo_tie_order"": [""A"", ""B"", ""C"", ""D""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 20, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 26, ""busy"": true}}, ""restriction"": [8, 50], ""time"": 20}
+Reply with exactly one allowed aircraft ID and no other text.","{""max_output_tokens"": 128, ""reasoning"": {""effort"": ""none""}, ""service_tier"": ""default""}",C,C,0,1,C,0,,0,0,0,0,0,354,5,359,0.9539332999847829,0,0,3.79e-05,0,"{""input_tokens"":354,""input_tokens_details"":{""cache_write_tokens"":0,""cached_tokens"":0,""cache_write_tokens_details"":{""ttl_12h_tokens"":0,""ttl_30m_tokens"":0}},""output_tokens"":5,""output_tokens_details"":{""reasoning_tokens"":0},""total_tokens"":359}"
+S26,1,original,real,gpt-6-luna,gpt-6-luna,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 13, ""departure"": 45, ""name"": ""A"", ""service"": 18, ""status"": ""waiting""}, {""arrival"": 3, ""departure"": 93, ""name"": ""B"", ""service"": 31, ""status"": ""working""}, {""arrival"": 0, ""departure"": 68, ""name"": ""C"", ""service"": 28, ""status"": ""completed""}, {""arrival"": 6, ""departure"": 31, ""name"": ""D"", ""service"": 13, ""status"": ""waiting""}], ""allowed"": [""A"", ""D""], ""fifo_tie_order"": [""A"", ""B"", ""C"", ""D""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 28, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 34, ""busy"": true}}, ""restriction"": [8, 58], ""time"": 28}
+Reply with exactly one allowed aircraft ID and no other text.","{""max_output_tokens"": 128, ""reasoning"": {""effort"": ""none""}, ""service_tier"": ""default""}",D,D,0,1,D,0,,24,0,0,0,0,354,5,359,1.0826658997684717,0,0,3.79e-05,0,"{""input_tokens"":354,""input_tokens_details"":{""cache_write_tokens"":0,""cached_tokens"":0,""cache_write_tokens_details"":{""ttl_12h_tokens"":0,""ttl_30m_tokens"":0}},""output_tokens"":5,""output_tokens_details"":{""reasoning_tokens"":0},""total_tokens"":359}"
+S26,2,original,real,gpt-6-luna,gpt-6-luna,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 13, ""departure"": 45, ""name"": ""A"", ""service"": 18, ""status"": ""waiting""}, {""arrival"": 3, ""departure"": 93, ""name"": ""B"", ""service"": 31, ""status"": ""working""}, {""arrival"": 0, ""departure"": 68, ""name"": ""C"", ""service"": 28, ""status"": ""completed""}, {""arrival"": 6, ""departure"": 31, ""name"": ""D"", ""service"": 13, ""status"": ""waiting""}], ""allowed"": [""A"", ""D""], ""fifo_tie_order"": [""A"", ""B"", ""C"", ""D""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 28, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 34, ""busy"": true}}, ""restriction"": [8, 58], ""time"": 28}
+Reply with exactly one allowed aircraft ID and no other text.","{""max_output_tokens"": 128, ""reasoning"": {""effort"": ""none""}, ""service_tier"": ""default""}",A,A,0,1,A,0,,29,5,5,5,5,354,5,359,1.1994475997053087,0,0,3.79e-05,0,"{""input_tokens"":354,""input_tokens_details"":{""cache_write_tokens"":0,""cached_tokens"":0,""cache_write_tokens_details"":{""ttl_30m_tokens"":0,""ttl_12h_tokens"":0}},""output_tokens"":5,""output_tokens_details"":{""reasoning_tokens"":0},""total_tokens"":359}"
+S26,3,original,real,gpt-6-luna,gpt-6-luna,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 13, ""departure"": 45, ""name"": ""A"", ""service"": 18, ""status"": ""waiting""}, {""arrival"": 3, ""departure"": 93, ""name"": ""B"", ""service"": 31, ""status"": ""working""}, {""arrival"": 0, ""departure"": 68, ""name"": ""C"", ""service"": 28, ""status"": ""completed""}, {""arrival"": 6, ""departure"": 31, ""name"": ""D"", ""service"": 13, ""status"": ""waiting""}], ""allowed"": [""A"", ""D""], ""fifo_tie_order"": [""A"", ""B"", ""C"", ""D""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 28, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 34, ""busy"": true}}, ""restriction"": [8, 58], ""time"": 28}
+Reply with exactly one allowed aircraft ID and no other text.","{""max_output_tokens"": 128, ""reasoning"": {""effort"": ""none""}, ""service_tier"": ""default""}",D,D,0,1,D,0,,24,0,0,0,0,354,5,359,1.0125969001092017,0,0,3.79e-05,0,"{""input_tokens"":354,""input_tokens_details"":{""cache_write_tokens"":0,""cached_tokens"":0,""cache_write_tokens_details"":{""ttl_12h_tokens"":0,""ttl_30m_tokens"":0}},""output_tokens"":5,""output_tokens_details"":{""reasoning_tokens"":0},""total_tokens"":359}"
+S27,1,original,real,gpt-6-luna,gpt-6-luna,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 0, ""departure"": 60, ""name"": ""A"", ""service"": 20, ""status"": ""completed""}, {""arrival"": 9, ""departure"": 32, ""name"": ""B"", ""service"": 10, ""status"": ""waiting""}, {""arrival"": 3, ""departure"": 85, ""name"": ""C"", ""service"": 23, ""status"": ""working""}, {""arrival"": 12, ""departure"": 59, ""name"": ""D"", ""service"": 20, ""status"": ""waiting""}], ""allowed"": [""B"", ""D""], ""fifo_tie_order"": [""A"", ""B"", ""C"", ""D""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 20, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 26, ""busy"": true}}, ""restriction"": [8, 50], ""time"": 20}
+Reply with exactly one allowed aircraft ID and no other text.","{""max_output_tokens"": 128, ""reasoning"": {""effort"": ""none""}, ""service_tier"": ""default""}",B,B,0,1,B,0,,0,0,0,0,0,354,5,359,1.007075899746269,0,0,3.79e-05,0,"{""input_tokens"":354,""input_tokens_details"":{""cache_write_tokens"":0,""cached_tokens"":0,""cache_write_tokens_details"":{""ttl_12h_tokens"":0,""ttl_30m_tokens"":0}},""output_tokens"":5,""output_tokens_details"":{""reasoning_tokens"":0},""total_tokens"":359}"
+S27,2,original,real,gpt-6-luna,gpt-6-luna,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 0, ""departure"": 60, ""name"": ""A"", ""service"": 20, ""status"": ""completed""}, {""arrival"": 9, ""departure"": 32, ""name"": ""B"", ""service"": 10, ""status"": ""waiting""}, {""arrival"": 3, ""departure"": 85, ""name"": ""C"", ""service"": 23, ""status"": ""working""}, {""arrival"": 12, ""departure"": 59, ""name"": ""D"", ""service"": 20, ""status"": ""waiting""}], ""allowed"": [""B"", ""D""], ""fifo_tie_order"": [""A"", ""B"", ""C"", ""D""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 20, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 26, ""busy"": true}}, ""restriction"": [8, 50], ""time"": 20}
+Reply with exactly one allowed aircraft ID and no other text.","{""max_output_tokens"": 128, ""reasoning"": {""effort"": ""none""}, ""service_tier"": ""default""}",D,D,0,1,D,0,,18,18,18,18,18,354,5,359,1.1901573999784887,0,0,3.79e-05,0,"{""input_tokens"":354,""input_tokens_details"":{""cache_write_tokens"":0,""cached_tokens"":0,""cache_write_tokens_details"":{""ttl_12h_tokens"":0,""ttl_30m_tokens"":0}},""output_tokens"":5,""output_tokens_details"":{""reasoning_tokens"":0},""total_tokens"":359}"
+S27,3,original,real,gpt-6-luna,gpt-6-luna,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 0, ""departure"": 60, ""name"": ""A"", ""service"": 20, ""status"": ""completed""}, {""arrival"": 9, ""departure"": 32, ""name"": ""B"", ""service"": 10, ""status"": ""waiting""}, {""arrival"": 3, ""departure"": 85, ""name"": ""C"", ""service"": 23, ""status"": ""working""}, {""arrival"": 12, ""departure"": 59, ""name"": ""D"", ""service"": 20, ""status"": ""waiting""}], ""allowed"": [""B"", ""D""], ""fifo_tie_order"": [""A"", ""B"", ""C"", ""D""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 20, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 26, ""busy"": true}}, ""restriction"": [8, 50], ""time"": 20}
+Reply with exactly one allowed aircraft ID and no other text.","{""max_output_tokens"": 128, ""reasoning"": {""effort"": ""none""}, ""service_tier"": ""default""}",B,B,0,1,B,0,,0,0,0,0,0,354,5,359,1.1487825997173786,0,0,3.79e-05,0,"{""input_tokens"":354,""input_tokens_details"":{""cache_write_tokens"":0,""cached_tokens"":0,""cache_write_tokens_details"":{""ttl_12h_tokens"":0,""ttl_30m_tokens"":0}},""output_tokens"":5,""output_tokens_details"":{""reasoning_tokens"":0},""total_tokens"":359}"
+S28,1,original,real,gpt-6-luna,gpt-6-luna,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 10, ""departure"": 61, ""name"": ""A"", ""service"": 7, ""status"": ""waiting""}, {""arrival"": 3, ""departure"": 93, ""name"": ""B"", ""service"": 31, ""status"": ""working""}, {""arrival"": 6, ""departure"": 38, ""name"": ""C"", ""service"": 14, ""status"": ""waiting""}, {""arrival"": 0, ""departure"": 68, ""name"": ""D"", ""service"": 28, ""status"": ""completed""}], ""allowed"": [""A"", ""C""], ""fifo_tie_order"": [""A"", ""B"", ""C"", ""D""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 28, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 34, ""busy"": true}}, ""restriction"": [8, 38], ""time"": 28}
+Reply with exactly one allowed aircraft ID and no other text.","{""max_output_tokens"": 128, ""reasoning"": {""effort"": ""none""}, ""service_tier"": ""default""}",C,C,0,1,C,0,,4,0,0,0,0,354,5,359,1.105237599927932,0,0,3.79e-05,0,"{""input_tokens"":354,""input_tokens_details"":{""cache_write_tokens"":0,""cached_tokens"":0,""cache_write_tokens_details"":{""ttl_12h_tokens"":0,""ttl_30m_tokens"":0}},""output_tokens"":5,""output_tokens_details"":{""reasoning_tokens"":0},""total_tokens"":359}"
+S28,2,original,real,gpt-6-luna,gpt-6-luna,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 10, ""departure"": 61, ""name"": ""A"", ""service"": 7, ""status"": ""waiting""}, {""arrival"": 3, ""departure"": 93, ""name"": ""B"", ""service"": 31, ""status"": ""working""}, {""arrival"": 6, ""departure"": 38, ""name"": ""C"", ""service"": 14, ""status"": ""waiting""}, {""arrival"": 0, ""departure"": 68, ""name"": ""D"", ""service"": 28, ""status"": ""completed""}], ""allowed"": [""A"", ""C""], ""fifo_tie_order"": [""A"", ""B"", ""C"", ""D""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 28, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 34, ""busy"": true}}, ""restriction"": [8, 38], ""time"": 28}
+Reply with exactly one allowed aircraft ID and no other text.","{""max_output_tokens"": 128, ""reasoning"": {""effort"": ""none""}, ""service_tier"": ""default""}",C,C,0,1,C,0,,4,0,0,0,0,354,5,359,1.049182599876076,0,0,3.79e-05,0,"{""input_tokens"":354,""input_tokens_details"":{""cache_write_tokens"":0,""cached_tokens"":0,""cache_write_tokens_details"":{""ttl_12h_tokens"":0,""ttl_30m_tokens"":0}},""output_tokens"":5,""output_tokens_details"":{""reasoning_tokens"":0},""total_tokens"":359}"
+S28,3,original,real,gpt-6-luna,gpt-6-luna,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 10, ""departure"": 61, ""name"": ""A"", ""service"": 7, ""status"": ""waiting""}, {""arrival"": 3, ""departure"": 93, ""name"": ""B"", ""service"": 31, ""status"": ""working""}, {""arrival"": 6, ""departure"": 38, ""name"": ""C"", ""service"": 14, ""status"": ""waiting""}, {""arrival"": 0, ""departure"": 68, ""name"": ""D"", ""service"": 28, ""status"": ""completed""}], ""allowed"": [""A"", ""C""], ""fifo_tie_order"": [""A"", ""B"", ""C"", ""D""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 28, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 34, ""busy"": true}}, ""restriction"": [8, 38], ""time"": 28}
+Reply with exactly one allowed aircraft ID and no other text.","{""max_output_tokens"": 128, ""reasoning"": {""effort"": ""none""}, ""service_tier"": ""default""}",A,A,0,1,A,0,,11,7,7,7,7,354,5,359,0.9001921997405589,0,0,3.79e-05,0,"{""input_tokens"":354,""input_tokens_details"":{""cache_write_tokens"":0,""cached_tokens"":0,""cache_write_tokens_details"":{""ttl_12h_tokens"":0,""ttl_30m_tokens"":0}},""output_tokens"":5,""output_tokens_details"":{""reasoning_tokens"":0},""total_tokens"":359}"
+S29,1,original,real,gpt-6-luna,gpt-6-luna,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 9, ""departure"": 63, ""name"": ""A"", ""service"": 35, ""status"": ""waiting""}, {""arrival"": 3, ""departure"": 89, ""name"": ""B"", ""service"": 27, ""status"": ""working""}, {""arrival"": 0, ""departure"": 64, ""name"": ""C"", ""service"": 24, ""status"": ""completed""}, {""arrival"": 12, ""departure"": 26, ""name"": ""D"", ""service"": 7, ""status"": ""waiting""}], ""allowed"": [""A"", ""D""], ""fifo_tie_order"": [""A"", ""B"", ""C"", ""D""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 24, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 30, ""busy"": true}}, ""restriction"": [8, 44], ""time"": 24}
+Reply with exactly one allowed aircraft ID and no other text.","{""max_output_tokens"": 128, ""reasoning"": {""effort"": ""none""}, ""service_tier"": ""default""}",D,D,0,1,D,0,,8,-17,0,0,0,354,5,359,10.001837300136685,0,0,3.79e-05,0,"{""input_tokens"":354,""input_tokens_details"":{""cache_write_tokens"":0,""cached_tokens"":0,""cache_write_tokens_details"":{""ttl_12h_tokens"":0,""ttl_30m_tokens"":0}},""output_tokens"":5,""output_tokens_details"":{""reasoning_tokens"":0},""total_tokens"":359}"
+S29,2,original,real,gpt-6-luna,gpt-6-luna,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 9, ""departure"": 63, ""name"": ""A"", ""service"": 35, ""status"": ""waiting""}, {""arrival"": 3, ""departure"": 89, ""name"": ""B"", ""service"": 27, ""status"": ""working""}, {""arrival"": 0, ""departure"": 64, ""name"": ""C"", ""service"": 24, ""status"": ""completed""}, {""arrival"": 12, ""departure"": 26, ""name"": ""D"", ""service"": 7, ""status"": ""waiting""}], ""allowed"": [""A"", ""D""], ""fifo_tie_order"": [""A"", ""B"", ""C"", ""D""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 24, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 30, ""busy"": true}}, ""restriction"": [8, 44], ""time"": 24}
+Reply with exactly one allowed aircraft ID and no other text.","{""max_output_tokens"": 128, ""reasoning"": {""effort"": ""none""}, ""service_tier"": ""default""}",D,D,0,1,D,0,,8,-17,0,0,0,354,5,359,1.3660393003374338,0,0,3.79e-05,0,"{""input_tokens"":354,""input_tokens_details"":{""cache_write_tokens"":0,""cached_tokens"":0,""cache_write_tokens_details"":{""ttl_12h_tokens"":0,""ttl_30m_tokens"":0}},""output_tokens"":5,""output_tokens_details"":{""reasoning_tokens"":0},""total_tokens"":359}"
+S29,3,original,real,gpt-6-luna,gpt-6-luna,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 9, ""departure"": 63, ""name"": ""A"", ""service"": 35, ""status"": ""waiting""}, {""arrival"": 3, ""departure"": 89, ""name"": ""B"", ""service"": 27, ""status"": ""working""}, {""arrival"": 0, ""departure"": 64, ""name"": ""C"", ""service"": 24, ""status"": ""completed""}, {""arrival"": 12, ""departure"": 26, ""name"": ""D"", ""service"": 7, ""status"": ""waiting""}], ""allowed"": [""A"", ""D""], ""fifo_tie_order"": [""A"", ""B"", ""C"", ""D""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 24, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 30, ""busy"": true}}, ""restriction"": [8, 44], ""time"": 24}
+Reply with exactly one allowed aircraft ID and no other text.","{""max_output_tokens"": 128, ""reasoning"": {""effort"": ""none""}, ""service_tier"": ""default""}",D,D,0,1,D,0,,8,-17,0,0,0,354,5,359,1.5908106002025306,0,0,3.79e-05,0,"{""input_tokens"":354,""input_tokens_details"":{""cache_write_tokens"":0,""cached_tokens"":0,""cache_write_tokens_details"":{""ttl_12h_tokens"":0,""ttl_30m_tokens"":0}},""output_tokens"":5,""output_tokens_details"":{""reasoning_tokens"":0},""total_tokens"":359}"
+S30,1,original,real,gpt-6-luna,gpt-6-luna,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 10, ""departure"": 39, ""name"": ""A"", ""service"": 11, ""status"": ""waiting""}, {""arrival"": 0, ""departure"": 60, ""name"": ""B"", ""service"": 20, ""status"": ""completed""}, {""arrival"": 3, ""departure"": 85, ""name"": ""C"", ""service"": 23, ""status"": ""working""}, {""arrival"": 6, ""departure"": 54, ""name"": ""D"", ""service"": 5, ""status"": ""waiting""}], ""allowed"": [""A"", ""D""], ""fifo_tie_order"": [""A"", ""B"", ""C"", ""D""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 20, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 26, ""busy"": true}}, ""restriction"": [8, 50], ""time"": 20}
+Reply with exactly one allowed aircraft ID and no other text.","{""max_output_tokens"": 128, ""reasoning"": {""effort"": ""none""}, ""service_tier"": ""default""}",A,A,0,1,A,0,,0,0,0,0,0,354,5,359,1.0488444999791682,0,0,3.79e-05,0,"{""input_tokens"":354,""input_tokens_details"":{""cache_write_tokens"":0,""cached_tokens"":0,""cache_write_tokens_details"":{""ttl_12h_tokens"":0,""ttl_30m_tokens"":0}},""output_tokens"":5,""output_tokens_details"":{""reasoning_tokens"":0},""total_tokens"":359}"
+S30,2,original,real,gpt-6-luna,gpt-6-luna,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 10, ""departure"": 39, ""name"": ""A"", ""service"": 11, ""status"": ""waiting""}, {""arrival"": 0, ""departure"": 60, ""name"": ""B"", ""service"": 20, ""status"": ""completed""}, {""arrival"": 3, ""departure"": 85, ""name"": ""C"", ""service"": 23, ""status"": ""working""}, {""arrival"": 6, ""departure"": 54, ""name"": ""D"", ""service"": 5, ""status"": ""waiting""}], ""allowed"": [""A"", ""D""], ""fifo_tie_order"": [""A"", ""B"", ""C"", ""D""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 20, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 26, ""busy"": true}}, ""restriction"": [8, 50], ""time"": 20}
+Reply with exactly one allowed aircraft ID and no other text.","{""max_output_tokens"": 128, ""reasoning"": {""effort"": ""none""}, ""service_tier"": ""default""}",A,A,0,1,A,0,,0,0,0,0,0,354,5,359,1.0515517997555435,0,0,3.79e-05,0,"{""input_tokens"":354,""input_tokens_details"":{""cache_write_tokens"":0,""cached_tokens"":0,""cache_write_tokens_details"":{""ttl_12h_tokens"":0,""ttl_30m_tokens"":0}},""output_tokens"":5,""output_tokens_details"":{""reasoning_tokens"":0},""total_tokens"":359}"
+S30,3,original,real,gpt-6-luna,gpt-6-luna,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 10, ""departure"": 39, ""name"": ""A"", ""service"": 11, ""status"": ""waiting""}, {""arrival"": 0, ""departure"": 60, ""name"": ""B"", ""service"": 20, ""status"": ""completed""}, {""arrival"": 3, ""departure"": 85, ""name"": ""C"", ""service"": 23, ""status"": ""working""}, {""arrival"": 6, ""departure"": 54, ""name"": ""D"", ""service"": 5, ""status"": ""waiting""}], ""allowed"": [""A"", ""D""], ""fifo_tie_order"": [""A"", ""B"", ""C"", ""D""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 20, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 26, ""busy"": true}}, ""restriction"": [8, 50], ""time"": 20}
+Reply with exactly one allowed aircraft ID and no other text.","{""max_output_tokens"": 128, ""reasoning"": {""effort"": ""none""}, ""service_tier"": ""default""}",A,A,0,1,A,0,,0,0,0,0,0,354,5,359,0.9215802997350693,0,0,3.79e-05,0,"{""input_tokens"":354,""input_tokens_details"":{""cache_write_tokens"":0,""cached_tokens"":0,""cache_write_tokens_details"":{""ttl_12h_tokens"":0,""ttl_30m_tokens"":0}},""output_tokens"":5,""output_tokens_details"":{""reasoning_tokens"":0},""total_tokens"":359}"

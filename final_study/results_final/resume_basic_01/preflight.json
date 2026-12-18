@@ -1,0 +1,29 @@
+{
+  "original_hashes": {
+    "basic_results.csv": "8809c69da97623eaf78d4210676d4feb9d81b307cb3c1c4eb44a78f8d4202cf2",
+    "error_diagnostics.jsonl": "76bd6503a3a701aa802bb40b6d119c7fe86ba52aabd45e51f52509b187411038",
+    "execution_summary.json": "f82c876fce7a969a9ad6585e078467aaca0a23343f6bf166c8ecec962c4fec15",
+    "frozen_config.json": "b6354ea7b27eefafebad3565abd1c1184f016bbb2fc10efe828cedc2181a1f7d",
+    "partial_comparison.csv": "0c8f9d14c911e1da3000c876811c52ccc7d2f39323c15a8e0708f4b5085235d7",
+    "partial_metrics.json": "cfa38101e50af86de43105a84908f76df278d949ffc3192cc74ac071a319dd79",
+    "PARTIAL_REPORT.md": "f7c75d3bd2b0dc521a2e9dfda654851262c4efce31d8f94b7b9ba1135241c64e",
+    "raw_responses.jsonl": "c534e98e6edcbe63b6817a34fb1640c187a3f91eea94a4cc6616f1495e225800",
+    "request_intents.jsonl": "be4490ac37d581c502ef9ff5ca26db60374d83c6dd7271ec822b899da089a8ba"
+  },
+  "original_successes": 18,
+  "planned_new_sends": 72,
+  "failed_request": {
+    "scenario_id": "S07",
+    "repeat": 1,
+    "error_type": "APIConnectionError",
+    "local_request_key": "basic:S07:1",
+    "original_ordinal": 19,
+    "server_request_id": null,
+    "response_id": null,
+    "server_processing_status": "UNKNOWN",
+    "billing_status": "UNKNOWN",
+    "duplicate_billing_risk": true,
+    "explanation": "No HTTP status, server request ID, response ID or usage was received; cannot retrieve or establish server processing. User explicitly authorized resubmission."
+  },
+  "config_hash": "304ff89efab2f019c642ea4a329533eea2fea24712ba98eb8b8deb48e40cc09d"
+}

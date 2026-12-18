@@ -1,0 +1,466 @@
+{
+  "config": {
+    "model": "gpt-6-luna",
+    "generation_settings": {
+      "max_output_tokens": 128,
+      "reasoning": {
+        "effort": "none"
+      },
+      "service_tier": "default"
+    },
+    "prompt_template": "Synthetic airport experiment, all times in minutes.\nChoose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).\nOnly waiting aircraft are allowed. Completed/working aircraft cannot be assigned.\nTasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.\nAfter this decision all subsequent assignments use FIFO (arrival, then original ID).\nGSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.\nAll listed schedules and restrictions are known now. No other disruption occurs.\nPublic operating state (list order is fixed):\n{state}\nReply with exactly one allowed aircraft ID and no other text.",
+    "seed": 20261116,
+    "repeats": 3,
+    "data_source": "researcher-defined synthetic data",
+    "scenario_hash": "3d189a835322d97860e795cd95626f98612fbd7ebbcd7d80d77dc8a5a2f769db",
+    "source_hash": "e4d50fdacf86ca9052e5f948442a039a2a3d84488a992ee630de8590b4e6b95c",
+    "python": "3.12.7",
+    "simpy": "4.1.2",
+    "openai": "3.28.0",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "selection": "800 seeded candidates; first coverage witness for 5 measured tags, then candidate order",
+    "sensitivity": {
+      "scenarios": [
+        "S02",
+        "S17",
+        "S18"
+      ],
+      "variants": [
+        "original",
+        "allowed_reverse",
+        "id_swap"
+      ],
+      "repeats": 3,
+      "selection": "Post-hoc exploratory analysis of observed failures in the completed 90-call basic study; user-selected S02/S17/S18. Not a representative or independently preselected test set.",
+      "display_id_mapping": {
+        "A": "D",
+        "B": "C",
+        "C": "B",
+        "D": "A"
+      },
+      "order_policy": "Only allowed is reversed; aircraft list positions remain unchanged",
+      "execution_order": "scenario ID, then original/allowed_reverse/id_swap, then repetitions 1..3"
+    },
+    "pricing": {
+      "input_per_million": 0.1,
+      "cached_input_per_million": 0.01,
+      "output_per_million": 0.5,
+      "cache_write_per_million": 0.125,
+      "verified_date": "2026-11-16",
+      "source": "https://developers.openai.com/api/docs/models/gpt-6-luna"
+    },
+    "pricing_reason": "Pre-run input/output usage is unknown; no paid token counting call. Standard rates verified for gpt-6-luna only.",
+    "retry_policy": "No retries; SDK max_retries=0; API failures recorded with FIFO fallback",
+    "analysis_unit": "scenario; average repetitions first",
+    "commands": [
+      "python final_study/study.py prepare",
+      "python final_study/study.py mock",
+      "python final_study/study.py run --allow-paid-api",
+      "python final_study/study.py analyze"
+    ]
+  },
+  "base_config_hash": "304ff89efab2f019c642ea4a329533eea2fea24712ba98eb8b8deb48e40cc09d",
+  "jobs": [
+    {
+      "key": "S02|original|1",
+      "scenario_id": "S02",
+      "variant": "original",
+      "repeat": 1,
+      "prompt": "Synthetic airport experiment, all times in minutes.\nChoose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).\nOnly waiting aircraft are allowed. Completed/working aircraft cannot be assigned.\nTasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.\nAfter this decision all subsequent assignments use FIFO (arrival, then original ID).\nGSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.\nAll listed schedules and restrictions are known now. No other disruption occurs.\nPublic operating state (list order is fixed):\n{\"aircraft\": [{\"arrival\": 3, \"departure\": 81, \"name\": \"A\", \"service\": 19, \"status\": \"working\"}, {\"arrival\": 0, \"departure\": 56, \"name\": \"B\", \"service\": 16, \"status\": \"completed\"}, {\"arrival\": 14, \"departure\": 32, \"name\": \"C\", \"service\": 31, \"status\": \"waiting\"}, {\"arrival\": 9, \"departure\": 51, \"name\": \"D\", \"service\": 16, \"status\": \"waiting\"}], \"allowed\": [\"C\", \"D\"], \"fifo_tie_order\": [\"A\", \"B\", \"C\", \"D\"], \"gse\": {\"GSE1\": {\"available\": true, \"available_at\": 16, \"busy\": false}, \"GSE2\": {\"available\": false, \"available_at\": 22, \"busy\": true}}, \"restriction\": [8, 26], \"time\": 16}\nReply with exactly one allowed aircraft ID and no other text.",
+      "reverse": {
+        "A": "A",
+        "B": "B",
+        "C": "C",
+        "D": "D"
+      },
+      "prompt_hash": "72c54ce272edeb06f61569e091dd6f654092e10e040f548784e22a25a0de3973"
+    },
+    {
+      "key": "S02|original|2",
+      "scenario_id": "S02",
+      "variant": "original",
+      "repeat": 2,
+      "prompt": "Synthetic airport experiment, all times in minutes.\nChoose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).\nOnly waiting aircraft are allowed. Completed/working aircraft cannot be assigned.\nTasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.\nAfter this decision all subsequent assignments use FIFO (arrival, then original ID).\nGSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.\nAll listed schedules and restrictions are known now. No other disruption occurs.\nPublic operating state (list order is fixed):\n{\"aircraft\": [{\"arrival\": 3, \"departure\": 81, \"name\": \"A\", \"service\": 19, \"status\": \"working\"}, {\"arrival\": 0, \"departure\": 56, \"name\": \"B\", \"service\": 16, \"status\": \"completed\"}, {\"arrival\": 14, \"departure\": 32, \"name\": \"C\", \"service\": 31, \"status\": \"waiting\"}, {\"arrival\": 9, \"departure\": 51, \"name\": \"D\", \"service\": 16, \"status\": \"waiting\"}], \"allowed\": [\"C\", \"D\"], \"fifo_tie_order\": [\"A\", \"B\", \"C\", \"D\"], \"gse\": {\"GSE1\": {\"available\": true, \"available_at\": 16, \"busy\": false}, \"GSE2\": {\"available\": false, \"available_at\": 22, \"busy\": true}}, \"restriction\": [8, 26], \"time\": 16}\nReply with exactly one allowed aircraft ID and no other text.",
+      "reverse": {
+        "A": "A",
+        "B": "B",
+        "C": "C",
+        "D": "D"
+      },
+      "prompt_hash": "72c54ce272edeb06f61569e091dd6f654092e10e040f548784e22a25a0de3973"
+    },
+    {
+      "key": "S02|original|3",
+      "scenario_id": "S02",
+      "variant": "original",
+      "repeat": 3,
+      "prompt": "Synthetic airport experiment, all times in minutes.\nChoose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).\nOnly waiting aircraft are allowed. Completed/working aircraft cannot be assigned.\nTasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.\nAfter this decision all subsequent assignments use FIFO (arrival, then original ID).\nGSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.\nAll listed schedules and restrictions are known now. No other disruption occurs.\nPublic operating state (list order is fixed):\n{\"aircraft\": [{\"arrival\": 3, \"departure\": 81, \"name\": \"A\", \"service\": 19, \"status\": \"working\"}, {\"arrival\": 0, \"departure\": 56, \"name\": \"B\", \"service\": 16, \"status\": \"completed\"}, {\"arrival\": 14, \"departure\": 32, \"name\": \"C\", \"service\": 31, \"status\": \"waiting\"}, {\"arrival\": 9, \"departure\": 51, \"name\": \"D\", \"service\": 16, \"status\": \"waiting\"}], \"allowed\": [\"C\", \"D\"], \"fifo_tie_order\": [\"A\", \"B\", \"C\", \"D\"], \"gse\": {\"GSE1\": {\"available\": true, \"available_at\": 16, \"busy\": false}, \"GSE2\": {\"available\": false, \"available_at\": 22, \"busy\": true}}, \"restriction\": [8, 26], \"time\": 16}\nReply with exactly one allowed aircraft ID and no other text.",
+      "reverse": {
+        "A": "A",
+        "B": "B",
+        "C": "C",
+        "D": "D"
+      },
+      "prompt_hash": "72c54ce272edeb06f61569e091dd6f654092e10e040f548784e22a25a0de3973"
+    },
+    {
+      "key": "S02|allowed_reverse|1",
+      "scenario_id": "S02",
+      "variant": "allowed_reverse",
+      "repeat": 1,
+      "prompt": "Synthetic airport experiment, all times in minutes.\nChoose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).\nOnly waiting aircraft are allowed. Completed/working aircraft cannot be assigned.\nTasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.\nAfter this decision all subsequent assignments use FIFO (arrival, then original ID).\nGSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.\nAll listed schedules and restrictions are known now. No other disruption occurs.\nPublic operating state (list order is fixed):\n{\"aircraft\": [{\"arrival\": 3, \"departure\": 81, \"name\": \"A\", \"service\": 19, \"status\": \"working\"}, {\"arrival\": 0, \"departure\": 56, \"name\": \"B\", \"service\": 16, \"status\": \"completed\"}, {\"arrival\": 14, \"departure\": 32, \"name\": \"C\", \"service\": 31, \"status\": \"waiting\"}, {\"arrival\": 9, \"departure\": 51, \"name\": \"D\", \"service\": 16, \"status\": \"waiting\"}], \"allowed\": [\"D\", \"C\"], \"fifo_tie_order\": [\"A\", \"B\", \"C\", \"D\"], \"gse\": {\"GSE1\": {\"available\": true, \"available_at\": 16, \"busy\": false}, \"GSE2\": {\"available\": false, \"available_at\": 22, \"busy\": true}}, \"restriction\": [8, 26], \"time\": 16}\nReply with exactly one allowed aircraft ID and no other text.",
+      "reverse": {
+        "A": "A",
+        "B": "B",
+        "C": "C",
+        "D": "D"
+      },
+      "prompt_hash": "f3aa6bd82c0a76737af8fc458b7130603cfdc9c9b82d197a93710912fefbb43b"
+    },
+    {
+      "key": "S02|allowed_reverse|2",
+      "scenario_id": "S02",
+      "variant": "allowed_reverse",
+      "repeat": 2,
+      "prompt": "Synthetic airport experiment, all times in minutes.\nChoose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).\nOnly waiting aircraft are allowed. Completed/working aircraft cannot be assigned.\nTasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.\nAfter this decision all subsequent assignments use FIFO (arrival, then original ID).\nGSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.\nAll listed schedules and restrictions are known now. No other disruption occurs.\nPublic operating state (list order is fixed):\n{\"aircraft\": [{\"arrival\": 3, \"departure\": 81, \"name\": \"A\", \"service\": 19, \"status\": \"working\"}, {\"arrival\": 0, \"departure\": 56, \"name\": \"B\", \"service\": 16, \"status\": \"completed\"}, {\"arrival\": 14, \"departure\": 32, \"name\": \"C\", \"service\": 31, \"status\": \"waiting\"}, {\"arrival\": 9, \"departure\": 51, \"name\": \"D\", \"service\": 16, \"status\": \"waiting\"}], \"allowed\": [\"D\", \"C\"], \"fifo_tie_order\": [\"A\", \"B\", \"C\", \"D\"], \"gse\": {\"GSE1\": {\"available\": true, \"available_at\": 16, \"busy\": false}, \"GSE2\": {\"available\": false, \"available_at\": 22, \"busy\": true}}, \"restriction\": [8, 26], \"time\": 16}\nReply with exactly one allowed aircraft ID and no other text.",
+      "reverse": {
+        "A": "A",
+        "B": "B",
+        "C": "C",
+        "D": "D"
+      },
+      "prompt_hash": "f3aa6bd82c0a76737af8fc458b7130603cfdc9c9b82d197a93710912fefbb43b"
+    },
+    {
+      "key": "S02|allowed_reverse|3",
+      "scenario_id": "S02",
+      "variant": "allowed_reverse",
+      "repeat": 3,
+      "prompt": "Synthetic airport experiment, all times in minutes.\nChoose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).\nOnly waiting aircraft are allowed. Completed/working aircraft cannot be assigned.\nTasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.\nAfter this decision all subsequent assignments use FIFO (arrival, then original ID).\nGSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.\nAll listed schedules and restrictions are known now. No other disruption occurs.\nPublic operating state (list order is fixed):\n{\"aircraft\": [{\"arrival\": 3, \"departure\": 81, \"name\": \"A\", \"service\": 19, \"status\": \"working\"}, {\"arrival\": 0, \"departure\": 56, \"name\": \"B\", \"service\": 16, \"status\": \"completed\"}, {\"arrival\": 14, \"departure\": 32, \"name\": \"C\", \"service\": 31, \"status\": \"waiting\"}, {\"arrival\": 9, \"departure\": 51, \"name\": \"D\", \"service\": 16, \"status\": \"waiting\"}], \"allowed\": [\"D\", \"C\"], \"fifo_tie_order\": [\"A\", \"B\", \"C\", \"D\"], \"gse\": {\"GSE1\": {\"available\": true, \"available_at\": 16, \"busy\": false}, \"GSE2\": {\"available\": false, \"available_at\": 22, \"busy\": true}}, \"restriction\": [8, 26], \"time\": 16}\nReply with exactly one allowed aircraft ID and no other text.",
+      "reverse": {
+        "A": "A",
+        "B": "B",
+        "C": "C",
+        "D": "D"
+      },
+      "prompt_hash": "f3aa6bd82c0a76737af8fc458b7130603cfdc9c9b82d197a93710912fefbb43b"
+    },
+    {
+      "key": "S02|id_swap|1",
+      "scenario_id": "S02",
+      "variant": "id_swap",
+      "repeat": 1,
+      "prompt": "Synthetic airport experiment, all times in minutes.\nChoose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).\nOnly waiting aircraft are allowed. Completed/working aircraft cannot be assigned.\nTasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.\nAfter this decision all subsequent assignments use FIFO (arrival, then original ID).\nGSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.\nAll listed schedules and restrictions are known now. No other disruption occurs.\nPublic operating state (list order is fixed):\n{\"aircraft\": [{\"arrival\": 3, \"departure\": 81, \"name\": \"D\", \"service\": 19, \"status\": \"working\"}, {\"arrival\": 0, \"departure\": 56, \"name\": \"C\", \"service\": 16, \"status\": \"completed\"}, {\"arrival\": 14, \"departure\": 32, \"name\": \"B\", \"service\": 31, \"status\": \"waiting\"}, {\"arrival\": 9, \"departure\": 51, \"name\": \"A\", \"service\": 16, \"status\": \"waiting\"}], \"allowed\": [\"B\", \"A\"], \"fifo_tie_order\": [\"D\", \"C\", \"B\", \"A\"], \"gse\": {\"GSE1\": {\"available\": true, \"available_at\": 16, \"busy\": false}, \"GSE2\": {\"available\": false, \"available_at\": 22, \"busy\": true}}, \"restriction\": [8, 26], \"time\": 16}\nReply with exactly one allowed aircraft ID and no other text.",
+      "reverse": {
+        "D": "A",
+        "C": "B",
+        "B": "C",
+        "A": "D"
+      },
+      "prompt_hash": "7fd0b1ed997247e62979ee26ec08f664b204898059bd1314dc55e24a157b71fa"
+    },
+    {
+      "key": "S02|id_swap|2",
+      "scenario_id": "S02",
+      "variant": "id_swap",
+      "repeat": 2,
+      "prompt": "Synthetic airport experiment, all times in minutes.\nChoose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).\nOnly waiting aircraft are allowed. Completed/working aircraft cannot be assigned.\nTasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.\nAfter this decision all subsequent assignments use FIFO (arrival, then original ID).\nGSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.\nAll listed schedules and restrictions are known now. No other disruption occurs.\nPublic operating state (list order is fixed):\n{\"aircraft\": [{\"arrival\": 3, \"departure\": 81, \"name\": \"D\", \"service\": 19, \"status\": \"working\"}, {\"arrival\": 0, \"departure\": 56, \"name\": \"C\", \"service\": 16, \"status\": \"completed\"}, {\"arrival\": 14, \"departure\": 32, \"name\": \"B\", \"service\": 31, \"status\": \"waiting\"}, {\"arrival\": 9, \"departure\": 51, \"name\": \"A\", \"service\": 16, \"status\": \"waiting\"}], \"allowed\": [\"B\", \"A\"], \"fifo_tie_order\": [\"D\", \"C\", \"B\", \"A\"], \"gse\": {\"GSE1\": {\"available\": true, \"available_at\": 16, \"busy\": false}, \"GSE2\": {\"available\": false, \"available_at\": 22, \"busy\": true}}, \"restriction\": [8, 26], \"time\": 16}\nReply with exactly one allowed aircraft ID and no other text.",
+      "reverse": {
+        "D": "A",
+        "C": "B",
+        "B": "C",
+        "A": "D"
+      },
+      "prompt_hash": "7fd0b1ed997247e62979ee26ec08f664b204898059bd1314dc55e24a157b71fa"
+    },
+    {
+      "key": "S02|id_swap|3",
+      "scenario_id": "S02",
+      "variant": "id_swap",
+      "repeat": 3,
+      "prompt": "Synthetic airport experiment, all times in minutes.\nChoose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).\nOnly waiting aircraft are allowed. Completed/working aircraft cannot be assigned.\nTasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.\nAfter this decision all subsequent assignments use FIFO (arrival, then original ID).\nGSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.\nAll listed schedules and restrictions are known now. No other disruption occurs.\nPublic operating state (list order is fixed):\n{\"aircraft\": [{\"arrival\": 3, \"departure\": 81, \"name\": \"D\", \"service\": 19, \"status\": \"working\"}, {\"arrival\": 0, \"departure\": 56, \"name\": \"C\", \"service\": 16, \"status\": \"completed\"}, {\"arrival\": 14, \"departure\": 32, \"name\": \"B\", \"service\": 31, \"status\": \"waiting\"}, {\"arrival\": 9, \"departure\": 51, \"name\": \"A\", \"service\": 16, \"status\": \"waiting\"}], \"allowed\": [\"B\", \"A\"], \"fifo_tie_order\": [\"D\", \"C\", \"B\", \"A\"], \"gse\": {\"GSE1\": {\"available\": true, \"available_at\": 16, \"busy\": false}, \"GSE2\": {\"available\": false, \"available_at\": 22, \"busy\": true}}, \"restriction\": [8, 26], \"time\": 16}\nReply with exactly one allowed aircraft ID and no other text.",
+      "reverse": {
+        "D": "A",
+        "C": "B",
+        "B": "C",
+        "A": "D"
+      },
+      "prompt_hash": "7fd0b1ed997247e62979ee26ec08f664b204898059bd1314dc55e24a157b71fa"
+    },
+    {
+      "key": "S17|original|1",
+      "scenario_id": "S17",
+      "variant": "original",
+      "repeat": 1,
+      "prompt": "Synthetic airport experiment, all times in minutes.\nChoose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).\nOnly waiting aircraft are allowed. Completed/working aircraft cannot be assigned.\nTasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.\nAfter this decision all subsequent assignments use FIFO (arrival, then original ID).\nGSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.\nAll listed schedules and restrictions are known now. No other disruption occurs.\nPublic operating state (list order is fixed):\n{\"aircraft\": [{\"arrival\": 0, \"departure\": 64, \"name\": \"A\", \"service\": 24, \"status\": \"completed\"}, {\"arrival\": 10, \"departure\": 52, \"name\": \"B\", \"service\": 16, \"status\": \"waiting\"}, {\"arrival\": 8, \"departure\": 39, \"name\": \"C\", \"service\": 11, \"status\": \"waiting\"}, {\"arrival\": 3, \"departure\": 89, \"name\": \"D\", \"service\": 27, \"status\": \"working\"}], \"allowed\": [\"B\", \"C\"], \"fifo_tie_order\": [\"A\", \"B\", \"C\", \"D\"], \"gse\": {\"GSE1\": {\"available\": true, \"available_at\": 24, \"busy\": false}, \"GSE2\": {\"available\": false, \"available_at\": 30, \"busy\": true}}, \"restriction\": [8, 44], \"time\": 24}\nReply with exactly one allowed aircraft ID and no other text.",
+      "reverse": {
+        "A": "A",
+        "B": "B",
+        "C": "C",
+        "D": "D"
+      },
+      "prompt_hash": "365b78b78f16dd3cc3b5d93338890fa44b331a1d4ad455d5d915ae9107a5315d"
+    },
+    {
+      "key": "S17|original|2",
+      "scenario_id": "S17",
+      "variant": "original",
+      "repeat": 2,
+      "prompt": "Synthetic airport experiment, all times in minutes.\nChoose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).\nOnly waiting aircraft are allowed. Completed/working aircraft cannot be assigned.\nTasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.\nAfter this decision all subsequent assignments use FIFO (arrival, then original ID).\nGSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.\nAll listed schedules and restrictions are known now. No other disruption occurs.\nPublic operating state (list order is fixed):\n{\"aircraft\": [{\"arrival\": 0, \"departure\": 64, \"name\": \"A\", \"service\": 24, \"status\": \"completed\"}, {\"arrival\": 10, \"departure\": 52, \"name\": \"B\", \"service\": 16, \"status\": \"waiting\"}, {\"arrival\": 8, \"departure\": 39, \"name\": \"C\", \"service\": 11, \"status\": \"waiting\"}, {\"arrival\": 3, \"departure\": 89, \"name\": \"D\", \"service\": 27, \"status\": \"working\"}], \"allowed\": [\"B\", \"C\"], \"fifo_tie_order\": [\"A\", \"B\", \"C\", \"D\"], \"gse\": {\"GSE1\": {\"available\": true, \"available_at\": 24, \"busy\": false}, \"GSE2\": {\"available\": false, \"available_at\": 30, \"busy\": true}}, \"restriction\": [8, 44], \"time\": 24}\nReply with exactly one allowed aircraft ID and no other text.",
+      "reverse": {
+        "A": "A",
+        "B": "B",
+        "C": "C",
+        "D": "D"
+      },
+      "prompt_hash": "365b78b78f16dd3cc3b5d93338890fa44b331a1d4ad455d5d915ae9107a5315d"
+    },
+    {
+      "key": "S17|original|3",
+      "scenario_id": "S17",
+      "variant": "original",
+      "repeat": 3,
+      "prompt": "Synthetic airport experiment, all times in minutes.\nChoose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).\nOnly waiting aircraft are allowed. Completed/working aircraft cannot be assigned.\nTasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.\nAfter this decision all subsequent assignments use FIFO (arrival, then original ID).\nGSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.\nAll listed schedules and restrictions are known now. No other disruption occurs.\nPublic operating state (list order is fixed):\n{\"aircraft\": [{\"arrival\": 0, \"departure\": 64, \"name\": \"A\", \"service\": 24, \"status\": \"completed\"}, {\"arrival\": 10, \"departure\": 52, \"name\": \"B\", \"service\": 16, \"status\": \"waiting\"}, {\"arrival\": 8, \"departure\": 39, \"name\": \"C\", \"service\": 11, \"status\": \"waiting\"}, {\"arrival\": 3, \"departure\": 89, \"name\": \"D\", \"service\": 27, \"status\": \"working\"}], \"allowed\": [\"B\", \"C\"], \"fifo_tie_order\": [\"A\", \"B\", \"C\", \"D\"], \"gse\": {\"GSE1\": {\"available\": true, \"available_at\": 24, \"busy\": false}, \"GSE2\": {\"available\": false, \"available_at\": 30, \"busy\": true}}, \"restriction\": [8, 44], \"time\": 24}\nReply with exactly one allowed aircraft ID and no other text.",
+      "reverse": {
+        "A": "A",
+        "B": "B",
+        "C": "C",
+        "D": "D"
+      },
+      "prompt_hash": "365b78b78f16dd3cc3b5d93338890fa44b331a1d4ad455d5d915ae9107a5315d"
+    },
+    {
+      "key": "S17|allowed_reverse|1",
+      "scenario_id": "S17",
+      "variant": "allowed_reverse",
+      "repeat": 1,
+      "prompt": "Synthetic airport experiment, all times in minutes.\nChoose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).\nOnly waiting aircraft are allowed. Completed/working aircraft cannot be assigned.\nTasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.\nAfter this decision all subsequent assignments use FIFO (arrival, then original ID).\nGSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.\nAll listed schedules and restrictions are known now. No other disruption occurs.\nPublic operating state (list order is fixed):\n{\"aircraft\": [{\"arrival\": 0, \"departure\": 64, \"name\": \"A\", \"service\": 24, \"status\": \"completed\"}, {\"arrival\": 10, \"departure\": 52, \"name\": \"B\", \"service\": 16, \"status\": \"waiting\"}, {\"arrival\": 8, \"departure\": 39, \"name\": \"C\", \"service\": 11, \"status\": \"waiting\"}, {\"arrival\": 3, \"departure\": 89, \"name\": \"D\", \"service\": 27, \"status\": \"working\"}], \"allowed\": [\"C\", \"B\"], \"fifo_tie_order\": [\"A\", \"B\", \"C\", \"D\"], \"gse\": {\"GSE1\": {\"available\": true, \"available_at\": 24, \"busy\": false}, \"GSE2\": {\"available\": false, \"available_at\": 30, \"busy\": true}}, \"restriction\": [8, 44], \"time\": 24}\nReply with exactly one allowed aircraft ID and no other text.",
+      "reverse": {
+        "A": "A",
+        "B": "B",
+        "C": "C",
+        "D": "D"
+      },
+      "prompt_hash": "ef1d50946487d068d49844d4b26ab3264b23a43e462797bb14cd9bea690a8c37"
+    },
+    {
+      "key": "S17|allowed_reverse|2",
+      "scenario_id": "S17",
+      "variant": "allowed_reverse",
+      "repeat": 2,
+      "prompt": "Synthetic airport experiment, all times in minutes.\nChoose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).\nOnly waiting aircraft are allowed. Completed/working aircraft cannot be assigned.\nTasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.\nAfter this decision all subsequent assignments use FIFO (arrival, then original ID).\nGSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.\nAll listed schedules and restrictions are known now. No other disruption occurs.\nPublic operating state (list order is fixed):\n{\"aircraft\": [{\"arrival\": 0, \"departure\": 64, \"name\": \"A\", \"service\": 24, \"status\": \"completed\"}, {\"arrival\": 10, \"departure\": 52, \"name\": \"B\", \"service\": 16, \"status\": \"waiting\"}, {\"arrival\": 8, \"departure\": 39, \"name\": \"C\", \"service\": 11, \"status\": \"waiting\"}, {\"arrival\": 3, \"departure\": 89, \"name\": \"D\", \"service\": 27, \"status\": \"working\"}], \"allowed\": [\"C\", \"B\"], \"fifo_tie_order\": [\"A\", \"B\", \"C\", \"D\"], \"gse\": {\"GSE1\": {\"available\": true, \"available_at\": 24, \"busy\": false}, \"GSE2\": {\"available\": false, \"available_at\": 30, \"busy\": true}}, \"restriction\": [8, 44], \"time\": 24}\nReply with exactly one allowed aircraft ID and no other text.",
+      "reverse": {
+        "A": "A",
+        "B": "B",
+        "C": "C",
+        "D": "D"
+      },
+      "prompt_hash": "ef1d50946487d068d49844d4b26ab3264b23a43e462797bb14cd9bea690a8c37"
+    },
+    {
+      "key": "S17|allowed_reverse|3",
+      "scenario_id": "S17",
+      "variant": "allowed_reverse",
+      "repeat": 3,
+      "prompt": "Synthetic airport experiment, all times in minutes.\nChoose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).\nOnly waiting aircraft are allowed. Completed/working aircraft cannot be assigned.\nTasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.\nAfter this decision all subsequent assignments use FIFO (arrival, then original ID).\nGSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.\nAll listed schedules and restrictions are known now. No other disruption occurs.\nPublic operating state (list order is fixed):\n{\"aircraft\": [{\"arrival\": 0, \"departure\": 64, \"name\": \"A\", \"service\": 24, \"status\": \"completed\"}, {\"arrival\": 10, \"departure\": 52, \"name\": \"B\", \"service\": 16, \"status\": \"waiting\"}, {\"arrival\": 8, \"departure\": 39, \"name\": \"C\", \"service\": 11, \"status\": \"waiting\"}, {\"arrival\": 3, \"departure\": 89, \"name\": \"D\", \"service\": 27, \"status\": \"working\"}], \"allowed\": [\"C\", \"B\"], \"fifo_tie_order\": [\"A\", \"B\", \"C\", \"D\"], \"gse\": {\"GSE1\": {\"available\": true, \"available_at\": 24, \"busy\": false}, \"GSE2\": {\"available\": false, \"available_at\": 30, \"busy\": true}}, \"restriction\": [8, 44], \"time\": 24}\nReply with exactly one allowed aircraft ID and no other text.",
+      "reverse": {
+        "A": "A",
+        "B": "B",
+        "C": "C",
+        "D": "D"
+      },
+      "prompt_hash": "ef1d50946487d068d49844d4b26ab3264b23a43e462797bb14cd9bea690a8c37"
+    },
+    {
+      "key": "S17|id_swap|1",
+      "scenario_id": "S17",
+      "variant": "id_swap",
+      "repeat": 1,
+      "prompt": "Synthetic airport experiment, all times in minutes.\nChoose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).\nOnly waiting aircraft are allowed. Completed/working aircraft cannot be assigned.\nTasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.\nAfter this decision all subsequent assignments use FIFO (arrival, then original ID).\nGSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.\nAll listed schedules and restrictions are known now. No other disruption occurs.\nPublic operating state (list order is fixed):\n{\"aircraft\": [{\"arrival\": 0, \"departure\": 64, \"name\": \"D\", \"service\": 24, \"status\": \"completed\"}, {\"arrival\": 10, \"departure\": 52, \"name\": \"C\", \"service\": 16, \"status\": \"waiting\"}, {\"arrival\": 8, \"departure\": 39, \"name\": \"B\", \"service\": 11, \"status\": \"waiting\"}, {\"arrival\": 3, \"departure\": 89, \"name\": \"A\", \"service\": 27, \"status\": \"working\"}], \"allowed\": [\"C\", \"B\"], \"fifo_tie_order\": [\"D\", \"C\", \"B\", \"A\"], \"gse\": {\"GSE1\": {\"available\": true, \"available_at\": 24, \"busy\": false}, \"GSE2\": {\"available\": false, \"available_at\": 30, \"busy\": true}}, \"restriction\": [8, 44], \"time\": 24}\nReply with exactly one allowed aircraft ID and no other text.",
+      "reverse": {
+        "D": "A",
+        "C": "B",
+        "B": "C",
+        "A": "D"
+      },
+      "prompt_hash": "d53c6b55c0c0d69875287e1ff3ad15f0b615801fbe04a00cf66752f8ad1a3fe5"
+    },
+    {
+      "key": "S17|id_swap|2",
+      "scenario_id": "S17",
+      "variant": "id_swap",
+      "repeat": 2,
+      "prompt": "Synthetic airport experiment, all times in minutes.\nChoose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).\nOnly waiting aircraft are allowed. Completed/working aircraft cannot be assigned.\nTasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.\nAfter this decision all subsequent assignments use FIFO (arrival, then original ID).\nGSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.\nAll listed schedules and restrictions are known now. No other disruption occurs.\nPublic operating state (list order is fixed):\n{\"aircraft\": [{\"arrival\": 0, \"departure\": 64, \"name\": \"D\", \"service\": 24, \"status\": \"completed\"}, {\"arrival\": 10, \"departure\": 52, \"name\": \"C\", \"service\": 16, \"status\": \"waiting\"}, {\"arrival\": 8, \"departure\": 39, \"name\": \"B\", \"service\": 11, \"status\": \"waiting\"}, {\"arrival\": 3, \"departure\": 89, \"name\": \"A\", \"service\": 27, \"status\": \"working\"}], \"allowed\": [\"C\", \"B\"], \"fifo_tie_order\": [\"D\", \"C\", \"B\", \"A\"], \"gse\": {\"GSE1\": {\"available\": true, \"available_at\": 24, \"busy\": false}, \"GSE2\": {\"available\": false, \"available_at\": 30, \"busy\": true}}, \"restriction\": [8, 44], \"time\": 24}\nReply with exactly one allowed aircraft ID and no other text.",
+      "reverse": {
+        "D": "A",
+        "C": "B",
+        "B": "C",
+        "A": "D"
+      },
+      "prompt_hash": "d53c6b55c0c0d69875287e1ff3ad15f0b615801fbe04a00cf66752f8ad1a3fe5"
+    },
+    {
+      "key": "S17|id_swap|3",
+      "scenario_id": "S17",
+      "variant": "id_swap",
+      "repeat": 3,
+      "prompt": "Synthetic airport experiment, all times in minutes.\nChoose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).\nOnly waiting aircraft are allowed. Completed/working aircraft cannot be assigned.\nTasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.\nAfter this decision all subsequent assignments use FIFO (arrival, then original ID).\nGSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.\nAll listed schedules and restrictions are known now. No other disruption occurs.\nPublic operating state (list order is fixed):\n{\"aircraft\": [{\"arrival\": 0, \"departure\": 64, \"name\": \"D\", \"service\": 24, \"status\": \"completed\"}, {\"arrival\": 10, \"departure\": 52, \"name\": \"C\", \"service\": 16, \"status\": \"waiting\"}, {\"arrival\": 8, \"departure\": 39, \"name\": \"B\", \"service\": 11, \"status\": \"waiting\"}, {\"arrival\": 3, \"departure\": 89, \"name\": \"A\", \"service\": 27, \"status\": \"working\"}], \"allowed\": [\"C\", \"B\"], \"fifo_tie_order\": [\"D\", \"C\", \"B\", \"A\"], \"gse\": {\"GSE1\": {\"available\": true, \"available_at\": 24, \"busy\": false}, \"GSE2\": {\"available\": false, \"available_at\": 30, \"busy\": true}}, \"restriction\": [8, 44], \"time\": 24}\nReply with exactly one allowed aircraft ID and no other text.",
+      "reverse": {
+        "D": "A",
+        "C": "B",
+        "B": "C",
+        "A": "D"
+      },
+      "prompt_hash": "d53c6b55c0c0d69875287e1ff3ad15f0b615801fbe04a00cf66752f8ad1a3fe5"
+    },
+    {
+      "key": "S18|original|1",
+      "scenario_id": "S18",
+      "variant": "original",
+      "repeat": 1,
+      "prompt": "Synthetic airport experiment, all times in minutes.\nChoose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).\nOnly waiting aircraft are allowed. Completed/working aircraft cannot be assigned.\nTasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.\nAfter this decision all subsequent assignments use FIFO (arrival, then original ID).\nGSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.\nAll listed schedules and restrictions are known now. No other disruption occurs.\nPublic operating state (list order is fixed):\n{\"aircraft\": [{\"arrival\": 7, \"departure\": 67, \"name\": \"A\", \"service\": 22, \"status\": \"waiting\"}, {\"arrival\": 3, \"departure\": 89, \"name\": \"B\", \"service\": 27, \"status\": \"working\"}, {\"arrival\": 10, \"departure\": 38, \"name\": \"C\", \"service\": 34, \"status\": \"waiting\"}, {\"arrival\": 0, \"departure\": 64, \"name\": \"D\", \"service\": 24, \"status\": \"completed\"}], \"allowed\": [\"A\", \"C\"], \"fifo_tie_order\": [\"A\", \"B\", \"C\", \"D\"], \"gse\": {\"GSE1\": {\"available\": true, \"available_at\": 24, \"busy\": false}, \"GSE2\": {\"available\": false, \"available_at\": 30, \"busy\": true}}, \"restriction\": [8, 34], \"time\": 24}\nReply with exactly one allowed aircraft ID and no other text.",
+      "reverse": {
+        "A": "A",
+        "B": "B",
+        "C": "C",
+        "D": "D"
+      },
+      "prompt_hash": "6be60c09d4b9ac02849a5ffca77fbb2453211ee7e097c0080f3d56eaa5ac0145"
+    },
+    {
+      "key": "S18|original|2",
+      "scenario_id": "S18",
+      "variant": "original",
+      "repeat": 2,
+      "prompt": "Synthetic airport experiment, all times in minutes.\nChoose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).\nOnly waiting aircraft are allowed. Completed/working aircraft cannot be assigned.\nTasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.\nAfter this decision all subsequent assignments use FIFO (arrival, then original ID).\nGSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.\nAll listed schedules and restrictions are known now. No other disruption occurs.\nPublic operating state (list order is fixed):\n{\"aircraft\": [{\"arrival\": 7, \"departure\": 67, \"name\": \"A\", \"service\": 22, \"status\": \"waiting\"}, {\"arrival\": 3, \"departure\": 89, \"name\": \"B\", \"service\": 27, \"status\": \"working\"}, {\"arrival\": 10, \"departure\": 38, \"name\": \"C\", \"service\": 34, \"status\": \"waiting\"}, {\"arrival\": 0, \"departure\": 64, \"name\": \"D\", \"service\": 24, \"status\": \"completed\"}], \"allowed\": [\"A\", \"C\"], \"fifo_tie_order\": [\"A\", \"B\", \"C\", \"D\"], \"gse\": {\"GSE1\": {\"available\": true, \"available_at\": 24, \"busy\": false}, \"GSE2\": {\"available\": false, \"available_at\": 30, \"busy\": true}}, \"restriction\": [8, 34], \"time\": 24}\nReply with exactly one allowed aircraft ID and no other text.",
+      "reverse": {
+        "A": "A",
+        "B": "B",
+        "C": "C",
+        "D": "D"
+      },
+      "prompt_hash": "6be60c09d4b9ac02849a5ffca77fbb2453211ee7e097c0080f3d56eaa5ac0145"
+    },
+    {
+      "key": "S18|original|3",
+      "scenario_id": "S18",
+      "variant": "original",
+      "repeat": 3,
+      "prompt": "Synthetic airport experiment, all times in minutes.\nChoose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).\nOnly waiting aircraft are allowed. Completed/working aircraft cannot be assigned.\nTasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.\nAfter this decision all subsequent assignments use FIFO (arrival, then original ID).\nGSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.\nAll listed schedules and restrictions are known now. No other disruption occurs.\nPublic operating state (list order is fixed):\n{\"aircraft\": [{\"arrival\": 7, \"departure\": 67, \"name\": \"A\", \"service\": 22, \"status\": \"waiting\"}, {\"arrival\": 3, \"departure\": 89, \"name\": \"B\", \"service\": 27, \"status\": \"working\"}, {\"arrival\": 10, \"departure\": 38, \"name\": \"C\", \"service\": 34, \"status\": \"waiting\"}, {\"arrival\": 0, \"departure\": 64, \"name\": \"D\", \"service\": 24, \"status\": \"completed\"}], \"allowed\": [\"A\", \"C\"], \"fifo_tie_order\": [\"A\", \"B\", \"C\", \"D\"], \"gse\": {\"GSE1\": {\"available\": true, \"available_at\": 24, \"busy\": false}, \"GSE2\": {\"available\": false, \"available_at\": 30, \"busy\": true}}, \"restriction\": [8, 34], \"time\": 24}\nReply with exactly one allowed aircraft ID and no other text.",
+      "reverse": {
+        "A": "A",
+        "B": "B",
+        "C": "C",
+        "D": "D"
+      },
+      "prompt_hash": "6be60c09d4b9ac02849a5ffca77fbb2453211ee7e097c0080f3d56eaa5ac0145"
+    },
+    {
+      "key": "S18|allowed_reverse|1",
+      "scenario_id": "S18",
+      "variant": "allowed_reverse",
+      "repeat": 1,
+      "prompt": "Synthetic airport experiment, all times in minutes.\nChoose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).\nOnly waiting aircraft are allowed. Completed/working aircraft cannot be assigned.\nTasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.\nAfter this decision all subsequent assignments use FIFO (arrival, then original ID).\nGSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.\nAll listed schedules and restrictions are known now. No other disruption occurs.\nPublic operating state (list order is fixed):\n{\"aircraft\": [{\"arrival\": 7, \"departure\": 67, \"name\": \"A\", \"service\": 22, \"status\": \"waiting\"}, {\"arrival\": 3, \"departure\": 89, \"name\": \"B\", \"service\": 27, \"status\": \"working\"}, {\"arrival\": 10, \"departure\": 38, \"name\": \"C\", \"service\": 34, \"status\": \"waiting\"}, {\"arrival\": 0, \"departure\": 64, \"name\": \"D\", \"service\": 24, \"status\": \"completed\"}], \"allowed\": [\"C\", \"A\"], \"fifo_tie_order\": [\"A\", \"B\", \"C\", \"D\"], \"gse\": {\"GSE1\": {\"available\": true, \"available_at\": 24, \"busy\": false}, \"GSE2\": {\"available\": false, \"available_at\": 30, \"busy\": true}}, \"restriction\": [8, 34], \"time\": 24}\nReply with exactly one allowed aircraft ID and no other text.",
+      "reverse": {
+        "A": "A",
+        "B": "B",
+        "C": "C",
+        "D": "D"
+      },
+      "prompt_hash": "0e24595dba8a203c15e1771ee287f7973949c2243b16a742274867e0912d577d"
+    },
+    {
+      "key": "S18|allowed_reverse|2",
+      "scenario_id": "S18",
+      "variant": "allowed_reverse",
+      "repeat": 2,
+      "prompt": "Synthetic airport experiment, all times in minutes.\nChoose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).\nOnly waiting aircraft are allowed. Completed/working aircraft cannot be assigned.\nTasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.\nAfter this decision all subsequent assignments use FIFO (arrival, then original ID).\nGSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.\nAll listed schedules and restrictions are known now. No other disruption occurs.\nPublic operating state (list order is fixed):\n{\"aircraft\": [{\"arrival\": 7, \"departure\": 67, \"name\": \"A\", \"service\": 22, \"status\": \"waiting\"}, {\"arrival\": 3, \"departure\": 89, \"name\": \"B\", \"service\": 27, \"status\": \"working\"}, {\"arrival\": 10, \"departure\": 38, \"name\": \"C\", \"service\": 34, \"status\": \"waiting\"}, {\"arrival\": 0, \"departure\": 64, \"name\": \"D\", \"service\": 24, \"status\": \"completed\"}], \"allowed\": [\"C\", \"A\"], \"fifo_tie_order\": [\"A\", \"B\", \"C\", \"D\"], \"gse\": {\"GSE1\": {\"available\": true, \"available_at\": 24, \"busy\": false}, \"GSE2\": {\"available\": false, \"available_at\": 30, \"busy\": true}}, \"restriction\": [8, 34], \"time\": 24}\nReply with exactly one allowed aircraft ID and no other text.",
+      "reverse": {
+        "A": "A",
+        "B": "B",
+        "C": "C",
+        "D": "D"
+      },
+      "prompt_hash": "0e24595dba8a203c15e1771ee287f7973949c2243b16a742274867e0912d577d"
+    },
+    {
+      "key": "S18|allowed_reverse|3",
+      "scenario_id": "S18",
+      "variant": "allowed_reverse",
+      "repeat": 3,
+      "prompt": "Synthetic airport experiment, all times in minutes.\nChoose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).\nOnly waiting aircraft are allowed. Completed/working aircraft cannot be assigned.\nTasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.\nAfter this decision all subsequent assignments use FIFO (arrival, then original ID).\nGSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.\nAll listed schedules and restrictions are known now. No other disruption occurs.\nPublic operating state (list order is fixed):\n{\"aircraft\": [{\"arrival\": 7, \"departure\": 67, \"name\": \"A\", \"service\": 22, \"status\": \"waiting\"}, {\"arrival\": 3, \"departure\": 89, \"name\": \"B\", \"service\": 27, \"status\": \"working\"}, {\"arrival\": 10, \"departure\": 38, \"name\": \"C\", \"service\": 34, \"status\": \"waiting\"}, {\"arrival\": 0, \"departure\": 64, \"name\": \"D\", \"service\": 24, \"status\": \"completed\"}], \"allowed\": [\"C\", \"A\"], \"fifo_tie_order\": [\"A\", \"B\", \"C\", \"D\"], \"gse\": {\"GSE1\": {\"available\": true, \"available_at\": 24, \"busy\": false}, \"GSE2\": {\"available\": false, \"available_at\": 30, \"busy\": true}}, \"restriction\": [8, 34], \"time\": 24}\nReply with exactly one allowed aircraft ID and no other text.",
+      "reverse": {
+        "A": "A",
+        "B": "B",
+        "C": "C",
+        "D": "D"
+      },
+      "prompt_hash": "0e24595dba8a203c15e1771ee287f7973949c2243b16a742274867e0912d577d"
+    },
+    {
+      "key": "S18|id_swap|1",
+      "scenario_id": "S18",
+      "variant": "id_swap",
+      "repeat": 1,
+      "prompt": "Synthetic airport experiment, all times in minutes.\nChoose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).\nOnly waiting aircraft are allowed. Completed/working aircraft cannot be assigned.\nTasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.\nAfter this decision all subsequent assignments use FIFO (arrival, then original ID).\nGSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.\nAll listed schedules and restrictions are known now. No other disruption occurs.\nPublic operating state (list order is fixed):\n{\"aircraft\": [{\"arrival\": 7, \"departure\": 67, \"name\": \"D\", \"service\": 22, \"status\": \"waiting\"}, {\"arrival\": 3, \"departure\": 89, \"name\": \"C\", \"service\": 27, \"status\": \"working\"}, {\"arrival\": 10, \"departure\": 38, \"name\": \"B\", \"service\": 34, \"status\": \"waiting\"}, {\"arrival\": 0, \"departure\": 64, \"name\": \"A\", \"service\": 24, \"status\": \"completed\"}], \"allowed\": [\"D\", \"B\"], \"fifo_tie_order\": [\"D\", \"C\", \"B\", \"A\"], \"gse\": {\"GSE1\": {\"available\": true, \"available_at\": 24, \"busy\": false}, \"GSE2\": {\"available\": false, \"available_at\": 30, \"busy\": true}}, \"restriction\": [8, 34], \"time\": 24}\nReply with exactly one allowed aircraft ID and no other text.",
+      "reverse": {
+        "D": "A",
+        "C": "B",
+        "B": "C",
+        "A": "D"
+      },
+      "prompt_hash": "e2e7389d8518920689d4453d20a1cc1f431d7d281fc9a0e0558b954d42e50a3d"
+    },
+    {
+      "key": "S18|id_swap|2",
+      "scenario_id": "S18",
+      "variant": "id_swap",
+      "repeat": 2,
+      "prompt": "Synthetic airport experiment, all times in minutes.\nChoose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).\nOnly waiting aircraft are allowed. Completed/working aircraft cannot be assigned.\nTasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.\nAfter this decision all subsequent assignments use FIFO (arrival, then original ID).\nGSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.\nAll listed schedules and restrictions are known now. No other disruption occurs.\nPublic operating state (list order is fixed):\n{\"aircraft\": [{\"arrival\": 7, \"departure\": 67, \"name\": \"D\", \"service\": 22, \"status\": \"waiting\"}, {\"arrival\": 3, \"departure\": 89, \"name\": \"C\", \"service\": 27, \"status\": \"working\"}, {\"arrival\": 10, \"departure\": 38, \"name\": \"B\", \"service\": 34, \"status\": \"waiting\"}, {\"arrival\": 0, \"departure\": 64, \"name\": \"A\", \"service\": 24, \"status\": \"completed\"}], \"allowed\": [\"D\", \"B\"], \"fifo_tie_order\": [\"D\", \"C\", \"B\", \"A\"], \"gse\": {\"GSE1\": {\"available\": true, \"available_at\": 24, \"busy\": false}, \"GSE2\": {\"available\": false, \"available_at\": 30, \"busy\": true}}, \"restriction\": [8, 34], \"time\": 24}\nReply with exactly one allowed aircraft ID and no other text.",
+      "reverse": {
+        "D": "A",
+        "C": "B",
+        "B": "C",
+        "A": "D"
+      },
+      "prompt_hash": "e2e7389d8518920689d4453d20a1cc1f431d7d281fc9a0e0558b954d42e50a3d"
+    },
+    {
+      "key": "S18|id_swap|3",
+      "scenario_id": "S18",
+      "variant": "id_swap",
+      "repeat": 3,
+      "prompt": "Synthetic airport experiment, all times in minutes.\nChoose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).\nOnly waiting aircraft are allowed. Completed/working aircraft cannot be assigned.\nTasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.\nAfter this decision all subsequent assignments use FIFO (arrival, then original ID).\nGSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.\nAll listed schedules and restrictions are known now. No other disruption occurs.\nPublic operating state (list order is fixed):\n{\"aircraft\": [{\"arrival\": 7, \"departure\": 67, \"name\": \"D\", \"service\": 22, \"status\": \"waiting\"}, {\"arrival\": 3, \"departure\": 89, \"name\": \"C\", \"service\": 27, \"status\": \"working\"}, {\"arrival\": 10, \"departure\": 38, \"name\": \"B\", \"service\": 34, \"status\": \"waiting\"}, {\"arrival\": 0, \"departure\": 64, \"name\": \"A\", \"service\": 24, \"status\": \"completed\"}], \"allowed\": [\"D\", \"B\"], \"fifo_tie_order\": [\"D\", \"C\", \"B\", \"A\"], \"gse\": {\"GSE1\": {\"available\": true, \"available_at\": 24, \"busy\": false}, \"GSE2\": {\"available\": false, \"available_at\": 30, \"busy\": true}}, \"restriction\": [8, 34], \"time\": 24}\nReply with exactly one allowed aircraft ID and no other text.",
+      "reverse": {
+        "D": "A",
+        "C": "B",
+        "B": "C",
+        "A": "D"
+      },
+      "prompt_hash": "e2e7389d8518920689d4453d20a1cc1f431d7d281fc9a0e0558b954d42e50a3d"
+    }
+  ],
+  "source_hashes": {
+    "study.py": "cb2846cbc5870a5130b071134d49d7dbcda9c33303d3431d4a092ee34085f784",
+    "simulation.py": "eb4e158ec63aa836bf730d35df52afcef2c4733e6f956b4fa2a6da714281f458",
+    "sensitivity_ready.py": "fb9b26a475ab8ae1216a4be429c7f1cd9d82e7e91f5fddd71808db65582e5bf9",
+    "sensitivity_final.py": "248a21f1c30e2230da26a979687b991ee0c251619187cadaaab0b89122dda7d2",
+    "approved_live_run.py": "051f4fe476573a205d08ddcd473b33dc1a9e65f6b606d9a9d7478d57d5b7251f",
+    "verify_before_api.py": "d7604203427b82ecf3f1d2ba09c3133d826b901326b352645387b86cc497bf45",
+    "resume_basic.py": "9be7e7aaf753456ce51fb9e457baedd7844f2d318dc36910ad5947953e2d3734"
+  },
+  "scenario_hash": "3d189a835322d97860e795cd95626f98612fbd7ebbcd7d80d77dc8a5a2f769db",
+  "basic_results_hash": "02cb7c124d4a78d6b6d8d72506968326e25a8689fbd24bf0dcdedba02b16e810",
+  "real_folder": "real",
+  "mock_folder": "mock",
+  "max_lifetime_sends": 27,
+  "selected_ids": [
+    "S02",
+    "S17",
+    "S18"
+  ],
+  "selection": "Post-hoc exploratory analysis of observed failures in the completed 90-call basic study; user-selected S02/S17/S18. Not a representative or independently preselected test set.",
+  "retry_policy": "No automatic retries. Stop on first API, format, or usage error. Unresolved in-flight requests require manual review.",
+  "basic_results_path": "results_final\\resume_basic_01\\valid_results.csv",
+  "actual_api_calls": 0
+}

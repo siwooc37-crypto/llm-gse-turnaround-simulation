@@ -1,0 +1,11 @@
+﻿scenario_id,repeat,variant,source,model,response_model,prompt,generation_settings,raw_response,parsed_choice,generation_violation,validator_passed,applied_choice,fallback_used,reason,total_delay,extra_fifo,extra_edd,extra_slack,regret,input_tokens,output_tokens,total_tokens,response_seconds,api_error,retry_count,cost_usd,cached_input_tokens,usage_json
+S01,0,original,real,gpt-6-luna,gpt-6-luna,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 0, ""departure"": 60, ""name"": ""A"", ""service"": 20, ""status"": ""completed""}, {""arrival"": 12, ""departure"": 56, ""name"": ""B"", ""service"": 5, ""status"": ""waiting""}, {""arrival"": 8, ""departure"": 52, ""name"": ""C"", ""service"": 25, ""status"": ""waiting""}, {""arrival"": 3, ""departure"": 85, ""name"": ""D"", ""service"": 23, ""status"": ""working""}], ""allowed"": [""B"", ""C""], ""fifo_tie_order"": [""A"", ""B"", ""C"", ""D""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 20, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 26, ""busy"": true}}, ""restriction"": [8, 35], ""time"": 20}
+Reply with exactly one allowed aircraft ID and no other text.","{""max_output_tokens"": 128, ""reasoning"": {""effort"": ""none""}, ""service_tier"": ""default""}",B,B,0,1,B,0,,0,0,0,0,0,354,5,359,2.818096899893135,0,0,3.79e-05,0,"{""input_tokens"":354,""input_tokens_details"":{""cache_write_tokens"":0,""cached_tokens"":0,""cache_write_tokens_details"":{""ttl_12h_tokens"":0,""ttl_30m_tokens"":0}},""output_tokens"":5,""output_tokens_details"":{""reasoning_tokens"":0},""total_tokens"":359}"

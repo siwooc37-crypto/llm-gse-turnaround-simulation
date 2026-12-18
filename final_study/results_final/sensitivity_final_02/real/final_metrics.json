@@ -1,0 +1,19 @@
+{
+  "valid_results": 27,
+  "scenario_count": 3,
+  "conditions": 3,
+  "repeats_per_scenario_condition": 3,
+  "new_sends": 27,
+  "api_errors": 0,
+  "automatic_retries": 0,
+  "basic_experiment_calls": 0,
+  "additional_trials": 0,
+  "input_tokens": 9558,
+  "output_tokens": 135,
+  "total_tokens": 9693,
+  "cached_input_tokens": 0,
+  "measured_standard_token_cost_usd": 0.0010233,
+  "existing_160_files_unchanged": true,
+  "basic_results_hash_unchanged": true,
+  "scope": "Post-hoc exploratory sensitivity of S02/S17/S18; 3 repeats per condition; no general or internal-reasoning causal claim"
+}

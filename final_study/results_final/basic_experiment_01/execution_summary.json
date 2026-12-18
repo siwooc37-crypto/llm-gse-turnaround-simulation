@@ -1,0 +1,175 @@
+{
+  "status": "HALTED",
+  "started_utc": "2026-11-16T03:23:49.434197+00:00",
+  "trial_calls": 0,
+  "basic_calls": 19,
+  "sensitivity_calls": 0,
+  "max_total_attempts": 90,
+  "automatic_retries": 0,
+  "mode": "basic_only",
+  "error_details": {
+    "type": "APIConnectionError",
+    "message": "Connection error.",
+    "chain": [
+      {
+        "type": "APIConnectionError",
+        "message": "Connection error.",
+        "status_code": null,
+        "code": null,
+        "request_id": null,
+        "frames": [
+          {
+            "file": "C:\\Users\\a0102\\Desktop\\\uc885\uc124\\final_study\\approved_live_run.py",
+            "line": 121,
+            "function": "execute"
+          },
+          {
+            "file": "C:\\Users\\a0102\\anaconda3\\Lib\\site-packages\\openai\\resources\\responses\\responses.py",
+            "line": 1055,
+            "function": "create"
+          },
+          {
+            "file": "C:\\Users\\a0102\\anaconda3\\Lib\\site-packages\\openai\\_base_client.py",
+            "line": 1440,
+            "function": "post"
+          },
+          {
+            "file": "C:\\Users\\a0102\\anaconda3\\Lib\\site-packages\\openai\\_base_client.py",
+            "line": 1183,
+            "function": "request"
+          }
+        ]
+      },
+      {
+        "type": "RemoteProtocolError",
+        "message": "Server disconnected without sending a response.",
+        "status_code": null,
+        "code": null,
+        "request_id": null,
+        "frames": [
+          {
+            "file": "C:\\Users\\a0102\\anaconda3\\Lib\\site-packages\\openai\\_base_client.py",
+            "line": 1148,
+            "function": "request"
+          },
+          {
+            "file": "C:\\Users\\a0102\\anaconda3\\Lib\\site-packages\\openai\\_client.py",
+            "line": 609,
+            "function": "_send_request"
+          },
+          {
+            "file": "C:\\Users\\a0102\\anaconda3\\Lib\\site-packages\\openai\\_client.py",
+            "line": 588,
+            "function": "_send_with_auth_retry"
+          },
+          {
+            "file": "C:\\Users\\a0102\\anaconda3\\Lib\\site-packages\\openai\\_base_client.py",
+            "line": 1069,
+            "function": "_send_request"
+          },
+          {
+            "file": "C:\\Users\\a0102\\anaconda3\\Lib\\site-packages\\httpx2\\_client.py",
+            "line": 980,
+            "function": "send"
+          },
+          {
+            "file": "C:\\Users\\a0102\\anaconda3\\Lib\\site-packages\\httpx2\\_client.py",
+            "line": 1008,
+            "function": "_send_handling_auth"
+          },
+          {
+            "file": "C:\\Users\\a0102\\anaconda3\\Lib\\site-packages\\httpx2\\_client.py",
+            "line": 1043,
+            "function": "_send_handling_redirects"
+          },
+          {
+            "file": "C:\\Users\\a0102\\anaconda3\\Lib\\site-packages\\httpx2\\_client.py",
+            "line": 1076,
+            "function": "_send_single_request"
+          },
+          {
+            "file": "C:\\Users\\a0102\\anaconda3\\Lib\\site-packages\\httpx2\\_transports\\default.py",
+            "line": 244,
+            "function": "handle_request"
+          },
+          {
+            "file": "C:\\Users\\a0102\\anaconda3\\Lib\\contextlib.py",
+            "line": 158,
+            "function": "__exit__"
+          },
+          {
+            "file": "C:\\Users\\a0102\\anaconda3\\Lib\\site-packages\\httpx2\\_transports\\default.py",
+            "line": 115,
+            "function": "map_httpcore_exceptions"
+          }
+        ]
+      },
+      {
+        "type": "RemoteProtocolError",
+        "message": "Server disconnected without sending a response.",
+        "status_code": null,
+        "code": null,
+        "request_id": null,
+        "frames": [
+          {
+            "file": "C:\\Users\\a0102\\anaconda3\\Lib\\site-packages\\httpx2\\_transports\\default.py",
+            "line": 98,
+            "function": "map_httpcore_exceptions"
+          },
+          {
+            "file": "C:\\Users\\a0102\\anaconda3\\Lib\\site-packages\\httpx2\\_transports\\default.py",
+            "line": 245,
+            "function": "handle_request"
+          },
+          {
+            "file": "C:\\Users\\a0102\\anaconda3\\Lib\\site-packages\\httpcore2\\_sync\\connection_pool.py",
+            "line": 242,
+            "function": "handle_request"
+          },
+          {
+            "file": "C:\\Users\\a0102\\anaconda3\\Lib\\site-packages\\httpcore2\\_sync\\connection_pool.py",
+            "line": 224,
+            "function": "handle_request"
+          },
+          {
+            "file": "C:\\Users\\a0102\\anaconda3\\Lib\\site-packages\\httpcore2\\_sync\\connection.py",
+            "line": 96,
+            "function": "handle_request"
+          },
+          {
+            "file": "C:\\Users\\a0102\\anaconda3\\Lib\\site-packages\\httpcore2\\_sync\\http11.py",
+            "line": 125,
+            "function": "handle_request"
+          },
+          {
+            "file": "C:\\Users\\a0102\\anaconda3\\Lib\\site-packages\\httpcore2\\_sync\\http11.py",
+            "line": 97,
+            "function": "handle_request"
+          },
+          {
+            "file": "C:\\Users\\a0102\\anaconda3\\Lib\\site-packages\\httpcore2\\_sync\\http11.py",
+            "line": 167,
+            "function": "_receive_response_headers"
+          },
+          {
+            "file": "C:\\Users\\a0102\\anaconda3\\Lib\\site-packages\\httpcore2\\_sync\\http11.py",
+            "line": 212,
+            "function": "_receive_event"
+          }
+        ]
+      }
+    ],
+    "python": "3.12.7",
+    "packages": {
+      "openai": "3.28.0",
+      "httpx": "0.27.0",
+      "httpx2": "2.13.1",
+      "pydantic": "2.8.2"
+    },
+    "stage": "request",
+    "response_received": false
+  },
+  "halt_reason": "APIConnectionError",
+  "attempted_calls": 19,
+  "finished_utc": "2026-11-16T05:30:48.025056+00:00"
+}

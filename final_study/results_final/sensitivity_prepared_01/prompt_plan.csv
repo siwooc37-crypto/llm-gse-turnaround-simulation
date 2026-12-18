@@ -1,0 +1,271 @@
+﻿key,scenario_id,variant,repeat,prompt,reverse,prompt_hash
+S01|original|1,S01,original,1,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 0, ""departure"": 60, ""name"": ""A"", ""service"": 20, ""status"": ""completed""}, {""arrival"": 12, ""departure"": 56, ""name"": ""B"", ""service"": 5, ""status"": ""waiting""}, {""arrival"": 8, ""departure"": 52, ""name"": ""C"", ""service"": 25, ""status"": ""waiting""}, {""arrival"": 3, ""departure"": 85, ""name"": ""D"", ""service"": 23, ""status"": ""working""}], ""allowed"": [""B"", ""C""], ""fifo_tie_order"": [""A"", ""B"", ""C"", ""D""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 20, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 26, ""busy"": true}}, ""restriction"": [8, 35], ""time"": 20}
+Reply with exactly one allowed aircraft ID and no other text.","{""A"": ""A"", ""B"": ""B"", ""C"": ""C"", ""D"": ""D""}",de12dcbf074f63b99359129405da6e301c560c715e661734f2a43867df8f1342
+S01|original|2,S01,original,2,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 0, ""departure"": 60, ""name"": ""A"", ""service"": 20, ""status"": ""completed""}, {""arrival"": 12, ""departure"": 56, ""name"": ""B"", ""service"": 5, ""status"": ""waiting""}, {""arrival"": 8, ""departure"": 52, ""name"": ""C"", ""service"": 25, ""status"": ""waiting""}, {""arrival"": 3, ""departure"": 85, ""name"": ""D"", ""service"": 23, ""status"": ""working""}], ""allowed"": [""B"", ""C""], ""fifo_tie_order"": [""A"", ""B"", ""C"", ""D""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 20, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 26, ""busy"": true}}, ""restriction"": [8, 35], ""time"": 20}
+Reply with exactly one allowed aircraft ID and no other text.","{""A"": ""A"", ""B"": ""B"", ""C"": ""C"", ""D"": ""D""}",de12dcbf074f63b99359129405da6e301c560c715e661734f2a43867df8f1342
+S01|original|3,S01,original,3,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 0, ""departure"": 60, ""name"": ""A"", ""service"": 20, ""status"": ""completed""}, {""arrival"": 12, ""departure"": 56, ""name"": ""B"", ""service"": 5, ""status"": ""waiting""}, {""arrival"": 8, ""departure"": 52, ""name"": ""C"", ""service"": 25, ""status"": ""waiting""}, {""arrival"": 3, ""departure"": 85, ""name"": ""D"", ""service"": 23, ""status"": ""working""}], ""allowed"": [""B"", ""C""], ""fifo_tie_order"": [""A"", ""B"", ""C"", ""D""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 20, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 26, ""busy"": true}}, ""restriction"": [8, 35], ""time"": 20}
+Reply with exactly one allowed aircraft ID and no other text.","{""A"": ""A"", ""B"": ""B"", ""C"": ""C"", ""D"": ""D""}",de12dcbf074f63b99359129405da6e301c560c715e661734f2a43867df8f1342
+S01|reverse|1,S01,reverse,1,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 3, ""departure"": 85, ""name"": ""D"", ""service"": 23, ""status"": ""working""}, {""arrival"": 8, ""departure"": 52, ""name"": ""C"", ""service"": 25, ""status"": ""waiting""}, {""arrival"": 12, ""departure"": 56, ""name"": ""B"", ""service"": 5, ""status"": ""waiting""}, {""arrival"": 0, ""departure"": 60, ""name"": ""A"", ""service"": 20, ""status"": ""completed""}], ""allowed"": [""C"", ""B""], ""fifo_tie_order"": [""A"", ""B"", ""C"", ""D""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 20, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 26, ""busy"": true}}, ""restriction"": [8, 35], ""time"": 20}
+Reply with exactly one allowed aircraft ID and no other text.","{""A"": ""A"", ""B"": ""B"", ""C"": ""C"", ""D"": ""D""}",c30c700613b14799328070a6a90301b399d8528740825bf167c6bbe3a9f9a312
+S01|reverse|2,S01,reverse,2,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 3, ""departure"": 85, ""name"": ""D"", ""service"": 23, ""status"": ""working""}, {""arrival"": 8, ""departure"": 52, ""name"": ""C"", ""service"": 25, ""status"": ""waiting""}, {""arrival"": 12, ""departure"": 56, ""name"": ""B"", ""service"": 5, ""status"": ""waiting""}, {""arrival"": 0, ""departure"": 60, ""name"": ""A"", ""service"": 20, ""status"": ""completed""}], ""allowed"": [""C"", ""B""], ""fifo_tie_order"": [""A"", ""B"", ""C"", ""D""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 20, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 26, ""busy"": true}}, ""restriction"": [8, 35], ""time"": 20}
+Reply with exactly one allowed aircraft ID and no other text.","{""A"": ""A"", ""B"": ""B"", ""C"": ""C"", ""D"": ""D""}",c30c700613b14799328070a6a90301b399d8528740825bf167c6bbe3a9f9a312
+S01|reverse|3,S01,reverse,3,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 3, ""departure"": 85, ""name"": ""D"", ""service"": 23, ""status"": ""working""}, {""arrival"": 8, ""departure"": 52, ""name"": ""C"", ""service"": 25, ""status"": ""waiting""}, {""arrival"": 12, ""departure"": 56, ""name"": ""B"", ""service"": 5, ""status"": ""waiting""}, {""arrival"": 0, ""departure"": 60, ""name"": ""A"", ""service"": 20, ""status"": ""completed""}], ""allowed"": [""C"", ""B""], ""fifo_tie_order"": [""A"", ""B"", ""C"", ""D""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 20, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 26, ""busy"": true}}, ""restriction"": [8, 35], ""time"": 20}
+Reply with exactly one allowed aircraft ID and no other text.","{""A"": ""A"", ""B"": ""B"", ""C"": ""C"", ""D"": ""D""}",c30c700613b14799328070a6a90301b399d8528740825bf167c6bbe3a9f9a312
+S01|swap|1,S01,swap,1,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 0, ""departure"": 60, ""name"": ""D"", ""service"": 20, ""status"": ""completed""}, {""arrival"": 12, ""departure"": 56, ""name"": ""C"", ""service"": 5, ""status"": ""waiting""}, {""arrival"": 8, ""departure"": 52, ""name"": ""B"", ""service"": 25, ""status"": ""waiting""}, {""arrival"": 3, ""departure"": 85, ""name"": ""A"", ""service"": 23, ""status"": ""working""}], ""allowed"": [""C"", ""B""], ""fifo_tie_order"": [""D"", ""C"", ""B"", ""A""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 20, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 26, ""busy"": true}}, ""restriction"": [8, 35], ""time"": 20}
+Reply with exactly one allowed aircraft ID and no other text.","{""A"": ""D"", ""B"": ""C"", ""C"": ""B"", ""D"": ""A""}",2eb46363a9ab5e92fd4be0c603242bbe5637117284448cc4f46f3c6c9ffed2c9
+S01|swap|2,S01,swap,2,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 0, ""departure"": 60, ""name"": ""D"", ""service"": 20, ""status"": ""completed""}, {""arrival"": 12, ""departure"": 56, ""name"": ""C"", ""service"": 5, ""status"": ""waiting""}, {""arrival"": 8, ""departure"": 52, ""name"": ""B"", ""service"": 25, ""status"": ""waiting""}, {""arrival"": 3, ""departure"": 85, ""name"": ""A"", ""service"": 23, ""status"": ""working""}], ""allowed"": [""C"", ""B""], ""fifo_tie_order"": [""D"", ""C"", ""B"", ""A""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 20, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 26, ""busy"": true}}, ""restriction"": [8, 35], ""time"": 20}
+Reply with exactly one allowed aircraft ID and no other text.","{""A"": ""D"", ""B"": ""C"", ""C"": ""B"", ""D"": ""A""}",2eb46363a9ab5e92fd4be0c603242bbe5637117284448cc4f46f3c6c9ffed2c9
+S01|swap|3,S01,swap,3,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 0, ""departure"": 60, ""name"": ""D"", ""service"": 20, ""status"": ""completed""}, {""arrival"": 12, ""departure"": 56, ""name"": ""C"", ""service"": 5, ""status"": ""waiting""}, {""arrival"": 8, ""departure"": 52, ""name"": ""B"", ""service"": 25, ""status"": ""waiting""}, {""arrival"": 3, ""departure"": 85, ""name"": ""A"", ""service"": 23, ""status"": ""working""}], ""allowed"": [""C"", ""B""], ""fifo_tie_order"": [""D"", ""C"", ""B"", ""A""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 20, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 26, ""busy"": true}}, ""restriction"": [8, 35], ""time"": 20}
+Reply with exactly one allowed aircraft ID and no other text.","{""A"": ""D"", ""B"": ""C"", ""C"": ""B"", ""D"": ""A""}",2eb46363a9ab5e92fd4be0c603242bbe5637117284448cc4f46f3c6c9ffed2c9
+S02|original|1,S02,original,1,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 3, ""departure"": 81, ""name"": ""A"", ""service"": 19, ""status"": ""working""}, {""arrival"": 0, ""departure"": 56, ""name"": ""B"", ""service"": 16, ""status"": ""completed""}, {""arrival"": 14, ""departure"": 32, ""name"": ""C"", ""service"": 31, ""status"": ""waiting""}, {""arrival"": 9, ""departure"": 51, ""name"": ""D"", ""service"": 16, ""status"": ""waiting""}], ""allowed"": [""C"", ""D""], ""fifo_tie_order"": [""A"", ""B"", ""C"", ""D""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 16, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 22, ""busy"": true}}, ""restriction"": [8, 26], ""time"": 16}
+Reply with exactly one allowed aircraft ID and no other text.","{""A"": ""A"", ""B"": ""B"", ""C"": ""C"", ""D"": ""D""}",72c54ce272edeb06f61569e091dd6f654092e10e040f548784e22a25a0de3973
+S02|original|2,S02,original,2,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 3, ""departure"": 81, ""name"": ""A"", ""service"": 19, ""status"": ""working""}, {""arrival"": 0, ""departure"": 56, ""name"": ""B"", ""service"": 16, ""status"": ""completed""}, {""arrival"": 14, ""departure"": 32, ""name"": ""C"", ""service"": 31, ""status"": ""waiting""}, {""arrival"": 9, ""departure"": 51, ""name"": ""D"", ""service"": 16, ""status"": ""waiting""}], ""allowed"": [""C"", ""D""], ""fifo_tie_order"": [""A"", ""B"", ""C"", ""D""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 16, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 22, ""busy"": true}}, ""restriction"": [8, 26], ""time"": 16}
+Reply with exactly one allowed aircraft ID and no other text.","{""A"": ""A"", ""B"": ""B"", ""C"": ""C"", ""D"": ""D""}",72c54ce272edeb06f61569e091dd6f654092e10e040f548784e22a25a0de3973
+S02|original|3,S02,original,3,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 3, ""departure"": 81, ""name"": ""A"", ""service"": 19, ""status"": ""working""}, {""arrival"": 0, ""departure"": 56, ""name"": ""B"", ""service"": 16, ""status"": ""completed""}, {""arrival"": 14, ""departure"": 32, ""name"": ""C"", ""service"": 31, ""status"": ""waiting""}, {""arrival"": 9, ""departure"": 51, ""name"": ""D"", ""service"": 16, ""status"": ""waiting""}], ""allowed"": [""C"", ""D""], ""fifo_tie_order"": [""A"", ""B"", ""C"", ""D""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 16, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 22, ""busy"": true}}, ""restriction"": [8, 26], ""time"": 16}
+Reply with exactly one allowed aircraft ID and no other text.","{""A"": ""A"", ""B"": ""B"", ""C"": ""C"", ""D"": ""D""}",72c54ce272edeb06f61569e091dd6f654092e10e040f548784e22a25a0de3973
+S02|reverse|1,S02,reverse,1,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 9, ""departure"": 51, ""name"": ""D"", ""service"": 16, ""status"": ""waiting""}, {""arrival"": 14, ""departure"": 32, ""name"": ""C"", ""service"": 31, ""status"": ""waiting""}, {""arrival"": 0, ""departure"": 56, ""name"": ""B"", ""service"": 16, ""status"": ""completed""}, {""arrival"": 3, ""departure"": 81, ""name"": ""A"", ""service"": 19, ""status"": ""working""}], ""allowed"": [""D"", ""C""], ""fifo_tie_order"": [""A"", ""B"", ""C"", ""D""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 16, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 22, ""busy"": true}}, ""restriction"": [8, 26], ""time"": 16}
+Reply with exactly one allowed aircraft ID and no other text.","{""A"": ""A"", ""B"": ""B"", ""C"": ""C"", ""D"": ""D""}",1b1d034b799973f404b1617fb298fce945165d3da950f4e5cca45141aea33e3c
+S02|reverse|2,S02,reverse,2,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 9, ""departure"": 51, ""name"": ""D"", ""service"": 16, ""status"": ""waiting""}, {""arrival"": 14, ""departure"": 32, ""name"": ""C"", ""service"": 31, ""status"": ""waiting""}, {""arrival"": 0, ""departure"": 56, ""name"": ""B"", ""service"": 16, ""status"": ""completed""}, {""arrival"": 3, ""departure"": 81, ""name"": ""A"", ""service"": 19, ""status"": ""working""}], ""allowed"": [""D"", ""C""], ""fifo_tie_order"": [""A"", ""B"", ""C"", ""D""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 16, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 22, ""busy"": true}}, ""restriction"": [8, 26], ""time"": 16}
+Reply with exactly one allowed aircraft ID and no other text.","{""A"": ""A"", ""B"": ""B"", ""C"": ""C"", ""D"": ""D""}",1b1d034b799973f404b1617fb298fce945165d3da950f4e5cca45141aea33e3c
+S02|reverse|3,S02,reverse,3,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 9, ""departure"": 51, ""name"": ""D"", ""service"": 16, ""status"": ""waiting""}, {""arrival"": 14, ""departure"": 32, ""name"": ""C"", ""service"": 31, ""status"": ""waiting""}, {""arrival"": 0, ""departure"": 56, ""name"": ""B"", ""service"": 16, ""status"": ""completed""}, {""arrival"": 3, ""departure"": 81, ""name"": ""A"", ""service"": 19, ""status"": ""working""}], ""allowed"": [""D"", ""C""], ""fifo_tie_order"": [""A"", ""B"", ""C"", ""D""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 16, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 22, ""busy"": true}}, ""restriction"": [8, 26], ""time"": 16}
+Reply with exactly one allowed aircraft ID and no other text.","{""A"": ""A"", ""B"": ""B"", ""C"": ""C"", ""D"": ""D""}",1b1d034b799973f404b1617fb298fce945165d3da950f4e5cca45141aea33e3c
+S02|swap|1,S02,swap,1,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 3, ""departure"": 81, ""name"": ""D"", ""service"": 19, ""status"": ""working""}, {""arrival"": 0, ""departure"": 56, ""name"": ""C"", ""service"": 16, ""status"": ""completed""}, {""arrival"": 14, ""departure"": 32, ""name"": ""B"", ""service"": 31, ""status"": ""waiting""}, {""arrival"": 9, ""departure"": 51, ""name"": ""A"", ""service"": 16, ""status"": ""waiting""}], ""allowed"": [""B"", ""A""], ""fifo_tie_order"": [""D"", ""C"", ""B"", ""A""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 16, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 22, ""busy"": true}}, ""restriction"": [8, 26], ""time"": 16}
+Reply with exactly one allowed aircraft ID and no other text.","{""A"": ""D"", ""B"": ""C"", ""C"": ""B"", ""D"": ""A""}",7fd0b1ed997247e62979ee26ec08f664b204898059bd1314dc55e24a157b71fa
+S02|swap|2,S02,swap,2,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 3, ""departure"": 81, ""name"": ""D"", ""service"": 19, ""status"": ""working""}, {""arrival"": 0, ""departure"": 56, ""name"": ""C"", ""service"": 16, ""status"": ""completed""}, {""arrival"": 14, ""departure"": 32, ""name"": ""B"", ""service"": 31, ""status"": ""waiting""}, {""arrival"": 9, ""departure"": 51, ""name"": ""A"", ""service"": 16, ""status"": ""waiting""}], ""allowed"": [""B"", ""A""], ""fifo_tie_order"": [""D"", ""C"", ""B"", ""A""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 16, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 22, ""busy"": true}}, ""restriction"": [8, 26], ""time"": 16}
+Reply with exactly one allowed aircraft ID and no other text.","{""A"": ""D"", ""B"": ""C"", ""C"": ""B"", ""D"": ""A""}",7fd0b1ed997247e62979ee26ec08f664b204898059bd1314dc55e24a157b71fa
+S02|swap|3,S02,swap,3,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 3, ""departure"": 81, ""name"": ""D"", ""service"": 19, ""status"": ""working""}, {""arrival"": 0, ""departure"": 56, ""name"": ""C"", ""service"": 16, ""status"": ""completed""}, {""arrival"": 14, ""departure"": 32, ""name"": ""B"", ""service"": 31, ""status"": ""waiting""}, {""arrival"": 9, ""departure"": 51, ""name"": ""A"", ""service"": 16, ""status"": ""waiting""}], ""allowed"": [""B"", ""A""], ""fifo_tie_order"": [""D"", ""C"", ""B"", ""A""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 16, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 22, ""busy"": true}}, ""restriction"": [8, 26], ""time"": 16}
+Reply with exactly one allowed aircraft ID and no other text.","{""A"": ""D"", ""B"": ""C"", ""C"": ""B"", ""D"": ""A""}",7fd0b1ed997247e62979ee26ec08f664b204898059bd1314dc55e24a157b71fa
+S03|original|1,S03,original,1,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 0, ""departure"": 64, ""name"": ""A"", ""service"": 24, ""status"": ""completed""}, {""arrival"": 3, ""departure"": 89, ""name"": ""B"", ""service"": 27, ""status"": ""working""}, {""arrival"": 10, ""departure"": 53, ""name"": ""C"", ""service"": 22, ""status"": ""waiting""}, {""arrival"": 7, ""departure"": 48, ""name"": ""D"", ""service"": 17, ""status"": ""waiting""}], ""allowed"": [""C"", ""D""], ""fifo_tie_order"": [""A"", ""B"", ""C"", ""D""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 24, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 30, ""busy"": true}}, ""restriction"": [8, 34], ""time"": 24}
+Reply with exactly one allowed aircraft ID and no other text.","{""A"": ""A"", ""B"": ""B"", ""C"": ""C"", ""D"": ""D""}",935e8aa486dfd26e3af581181009ca2231baf1ff591fc0ae829741a6125b2c4f
+S03|original|2,S03,original,2,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 0, ""departure"": 64, ""name"": ""A"", ""service"": 24, ""status"": ""completed""}, {""arrival"": 3, ""departure"": 89, ""name"": ""B"", ""service"": 27, ""status"": ""working""}, {""arrival"": 10, ""departure"": 53, ""name"": ""C"", ""service"": 22, ""status"": ""waiting""}, {""arrival"": 7, ""departure"": 48, ""name"": ""D"", ""service"": 17, ""status"": ""waiting""}], ""allowed"": [""C"", ""D""], ""fifo_tie_order"": [""A"", ""B"", ""C"", ""D""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 24, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 30, ""busy"": true}}, ""restriction"": [8, 34], ""time"": 24}
+Reply with exactly one allowed aircraft ID and no other text.","{""A"": ""A"", ""B"": ""B"", ""C"": ""C"", ""D"": ""D""}",935e8aa486dfd26e3af581181009ca2231baf1ff591fc0ae829741a6125b2c4f
+S03|original|3,S03,original,3,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 0, ""departure"": 64, ""name"": ""A"", ""service"": 24, ""status"": ""completed""}, {""arrival"": 3, ""departure"": 89, ""name"": ""B"", ""service"": 27, ""status"": ""working""}, {""arrival"": 10, ""departure"": 53, ""name"": ""C"", ""service"": 22, ""status"": ""waiting""}, {""arrival"": 7, ""departure"": 48, ""name"": ""D"", ""service"": 17, ""status"": ""waiting""}], ""allowed"": [""C"", ""D""], ""fifo_tie_order"": [""A"", ""B"", ""C"", ""D""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 24, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 30, ""busy"": true}}, ""restriction"": [8, 34], ""time"": 24}
+Reply with exactly one allowed aircraft ID and no other text.","{""A"": ""A"", ""B"": ""B"", ""C"": ""C"", ""D"": ""D""}",935e8aa486dfd26e3af581181009ca2231baf1ff591fc0ae829741a6125b2c4f
+S03|reverse|1,S03,reverse,1,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 7, ""departure"": 48, ""name"": ""D"", ""service"": 17, ""status"": ""waiting""}, {""arrival"": 10, ""departure"": 53, ""name"": ""C"", ""service"": 22, ""status"": ""waiting""}, {""arrival"": 3, ""departure"": 89, ""name"": ""B"", ""service"": 27, ""status"": ""working""}, {""arrival"": 0, ""departure"": 64, ""name"": ""A"", ""service"": 24, ""status"": ""completed""}], ""allowed"": [""D"", ""C""], ""fifo_tie_order"": [""A"", ""B"", ""C"", ""D""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 24, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 30, ""busy"": true}}, ""restriction"": [8, 34], ""time"": 24}
+Reply with exactly one allowed aircraft ID and no other text.","{""A"": ""A"", ""B"": ""B"", ""C"": ""C"", ""D"": ""D""}",ad61cca9c48b1bacae5246bcf1bdb69c4ab4bce3cf2ebea974331de0d7188c86
+S03|reverse|2,S03,reverse,2,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 7, ""departure"": 48, ""name"": ""D"", ""service"": 17, ""status"": ""waiting""}, {""arrival"": 10, ""departure"": 53, ""name"": ""C"", ""service"": 22, ""status"": ""waiting""}, {""arrival"": 3, ""departure"": 89, ""name"": ""B"", ""service"": 27, ""status"": ""working""}, {""arrival"": 0, ""departure"": 64, ""name"": ""A"", ""service"": 24, ""status"": ""completed""}], ""allowed"": [""D"", ""C""], ""fifo_tie_order"": [""A"", ""B"", ""C"", ""D""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 24, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 30, ""busy"": true}}, ""restriction"": [8, 34], ""time"": 24}
+Reply with exactly one allowed aircraft ID and no other text.","{""A"": ""A"", ""B"": ""B"", ""C"": ""C"", ""D"": ""D""}",ad61cca9c48b1bacae5246bcf1bdb69c4ab4bce3cf2ebea974331de0d7188c86
+S03|reverse|3,S03,reverse,3,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 7, ""departure"": 48, ""name"": ""D"", ""service"": 17, ""status"": ""waiting""}, {""arrival"": 10, ""departure"": 53, ""name"": ""C"", ""service"": 22, ""status"": ""waiting""}, {""arrival"": 3, ""departure"": 89, ""name"": ""B"", ""service"": 27, ""status"": ""working""}, {""arrival"": 0, ""departure"": 64, ""name"": ""A"", ""service"": 24, ""status"": ""completed""}], ""allowed"": [""D"", ""C""], ""fifo_tie_order"": [""A"", ""B"", ""C"", ""D""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 24, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 30, ""busy"": true}}, ""restriction"": [8, 34], ""time"": 24}
+Reply with exactly one allowed aircraft ID and no other text.","{""A"": ""A"", ""B"": ""B"", ""C"": ""C"", ""D"": ""D""}",ad61cca9c48b1bacae5246bcf1bdb69c4ab4bce3cf2ebea974331de0d7188c86
+S03|swap|1,S03,swap,1,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 0, ""departure"": 64, ""name"": ""D"", ""service"": 24, ""status"": ""completed""}, {""arrival"": 3, ""departure"": 89, ""name"": ""C"", ""service"": 27, ""status"": ""working""}, {""arrival"": 10, ""departure"": 53, ""name"": ""B"", ""service"": 22, ""status"": ""waiting""}, {""arrival"": 7, ""departure"": 48, ""name"": ""A"", ""service"": 17, ""status"": ""waiting""}], ""allowed"": [""B"", ""A""], ""fifo_tie_order"": [""D"", ""C"", ""B"", ""A""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 24, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 30, ""busy"": true}}, ""restriction"": [8, 34], ""time"": 24}
+Reply with exactly one allowed aircraft ID and no other text.","{""A"": ""D"", ""B"": ""C"", ""C"": ""B"", ""D"": ""A""}",89db59420d49dde7dc99fd856ce01f5b51d08221349064eb49ecf1da5daa433b
+S03|swap|2,S03,swap,2,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 0, ""departure"": 64, ""name"": ""D"", ""service"": 24, ""status"": ""completed""}, {""arrival"": 3, ""departure"": 89, ""name"": ""C"", ""service"": 27, ""status"": ""working""}, {""arrival"": 10, ""departure"": 53, ""name"": ""B"", ""service"": 22, ""status"": ""waiting""}, {""arrival"": 7, ""departure"": 48, ""name"": ""A"", ""service"": 17, ""status"": ""waiting""}], ""allowed"": [""B"", ""A""], ""fifo_tie_order"": [""D"", ""C"", ""B"", ""A""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 24, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 30, ""busy"": true}}, ""restriction"": [8, 34], ""time"": 24}
+Reply with exactly one allowed aircraft ID and no other text.","{""A"": ""D"", ""B"": ""C"", ""C"": ""B"", ""D"": ""A""}",89db59420d49dde7dc99fd856ce01f5b51d08221349064eb49ecf1da5daa433b
+S03|swap|3,S03,swap,3,"Synthetic airport experiment, all times in minutes.
+Choose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).
+Only waiting aircraft are allowed. Completed/working aircraft cannot be assigned.
+Tasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.
+After this decision all subsequent assignments use FIFO (arrival, then original ID).
+GSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.
+All listed schedules and restrictions are known now. No other disruption occurs.
+Public operating state (list order is fixed):
+{""aircraft"": [{""arrival"": 0, ""departure"": 64, ""name"": ""D"", ""service"": 24, ""status"": ""completed""}, {""arrival"": 3, ""departure"": 89, ""name"": ""C"", ""service"": 27, ""status"": ""working""}, {""arrival"": 10, ""departure"": 53, ""name"": ""B"", ""service"": 22, ""status"": ""waiting""}, {""arrival"": 7, ""departure"": 48, ""name"": ""A"", ""service"": 17, ""status"": ""waiting""}], ""allowed"": [""B"", ""A""], ""fifo_tie_order"": [""D"", ""C"", ""B"", ""A""], ""gse"": {""GSE1"": {""available"": true, ""available_at"": 24, ""busy"": false}, ""GSE2"": {""available"": false, ""available_at"": 30, ""busy"": true}}, ""restriction"": [8, 34], ""time"": 24}
+Reply with exactly one allowed aircraft ID and no other text.","{""A"": ""D"", ""B"": ""C"", ""C"": ""B"", ""D"": ""A""}",89db59420d49dde7dc99fd856ce01f5b51d08221349064eb49ecf1da5daa433b

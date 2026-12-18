@@ -1,0 +1,16 @@
+{
+  "preserved_existing_files": 160,
+  "changed_existing_files": [],
+  "basic_valid_results": 90,
+  "selected_ids": [
+    "S02",
+    "S17",
+    "S18"
+  ],
+  "planned_requests": 27,
+  "offline_tests_passed": 11,
+  "actual_api_calls": 0,
+  "real_sensitivity_results": 0,
+  "design": "post-hoc exploratory; original / only allowed order reversed / only display IDs relabeled",
+  "physical_list_positions_preserved": true
+}

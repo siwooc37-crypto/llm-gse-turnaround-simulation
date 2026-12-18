@@ -1,0 +1,26 @@
+{
+  "status": "COMPLETED",
+  "started_utc": "2026-11-16T06:04:51.944729+00:00",
+  "new_sends": 72,
+  "new_successes": 72,
+  "max_new_sends": 72,
+  "automatic_retries": 0,
+  "sensitivity_calls": 0,
+  "failed_prior_request": {
+    "scenario_id": "S07",
+    "repeat": 1,
+    "error_type": "APIConnectionError",
+    "local_request_key": "basic:S07:1",
+    "original_ordinal": 19,
+    "server_request_id": null,
+    "response_id": null,
+    "server_processing_status": "UNKNOWN",
+    "billing_status": "UNKNOWN",
+    "duplicate_billing_risk": true,
+    "explanation": "No HTTP status, server request ID, response ID or usage was received; cannot retrieve or establish server processing. User explicitly authorized resubmission."
+  },
+  "valid_results": 90,
+  "original_successes_preserved": 18,
+  "original_files_unchanged": true,
+  "finished_utc": "2026-11-16T06:06:44.615544+00:00"
+}

@@ -1,0 +1,7 @@
+﻿feature,n,spearman,scope
+deadline_gap,30,0.5484130529533747,Exploratory scenario-level association; no causal conclusion
+service_gap,30,-0.0846723335145251,Exploratory scenario-level association; no causal conclusion
+slack_gap,30,0.3680280060440545,Exploratory scenario-level association; no causal conclusion
+minimum_slack,30,-0.2811238118216599,Exploratory scenario-level association; no causal conclusion
+gse2_wait,30,-0.10386187071187285,Exploratory scenario-level association; no causal conclusion
+action_loss_gap,30,0.7927539960186555,Exploratory scenario-level association; no causal conclusion

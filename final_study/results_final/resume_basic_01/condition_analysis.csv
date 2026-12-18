@@ -1,0 +1,6 @@
+﻿tag,scenario_count,mean_scenario_regret,note
+all_agree,14,2.5952380952380953,"Overlapping synthetic categories; descriptive association, not causal effect"
+availability_changes_loss,12,1.9166666666666667,"Overlapping synthetic categories; descriptive association, not causal effect"
+fifo_edd_differ,15,2.8666666666666667,"Overlapping synthetic categories; descriptive association, not causal effect"
+service_changes_preference,9,0.9629629629629629,"Overlapping synthetic categories; descriptive association, not causal effect"
+slack_edd_differ,2,1.0,"Overlapping synthetic categories; descriptive association, not causal effect"

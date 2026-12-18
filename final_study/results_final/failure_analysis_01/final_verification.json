@@ -1,0 +1,10 @@
+{
+  "original_inputs_unchanged": true,
+  "scenario_rank_count": 30,
+  "valid_real_results": 90,
+  "sensitivity_jobs": 27,
+  "sensitivity_test_count": 7,
+  "sensitivity_actual_calls": 0,
+  "new_operating_scenarios": 0,
+  "actual_api_calls_this_task": 0
+}

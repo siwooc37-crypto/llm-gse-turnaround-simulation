@@ -1,0 +1,21 @@
+{
+  "planned_requests": 27,
+  "reference_basic_requests": 9,
+  "reference_input_tokens": 3186,
+  "reference_output_tokens": 45,
+  "estimated_input_tokens": 9558,
+  "estimated_output_tokens": 135,
+  "estimated_total_tokens": 9693,
+  "estimated_cost_usd": 0.0010233,
+  "output_token_cap": 3456,
+  "estimated_input_plus_full_output_cap_cost_usd": 0.0026838,
+  "heuristic_high_input_tokens": 18009,
+  "heuristic_high_input_plus_full_output_cap_cost_usd": 0.0035289,
+  "assumptions": "Extrapolate the 9 observed basic calls for S02/S17/S18 to 3 conditions; use uncached Standard rates. Relabeling/order may change actual tokenization/output; no hard dollar cap.",
+  "official_price_source": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+  "price_verified_date": "2026-11-16",
+  "input_per_million_usd": 0.1,
+  "output_per_million_usd": 0.5,
+  "excluded": "Cache-write, regional/account extras and unreported failed-request charges",
+  "actual_api_calls_this_task": 0
+}

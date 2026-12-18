@@ -1,0 +1,52 @@
+{
+  "model": "gpt-6-luna",
+  "generation_settings": {
+    "max_output_tokens": 128,
+    "reasoning": {
+      "effort": "none"
+    },
+    "service_tier": "default"
+  },
+  "prompt_template": "Synthetic airport experiment, all times in minutes.\nChoose the next aircraft for GSE1 to minimize sum(max(0, service_finish - scheduled_departure)).\nOnly waiting aircraft are allowed. Completed/working aircraft cannot be assigned.\nTasks are nonpreemptive; each GSE serves one aircraft, each aircraft receives one service.\nAfter this decision all subsequent assignments use FIFO (arrival, then original ID).\nGSE2 restriction blocks NEW assignments only, interval [start,end); existing work continues.\nAll listed schedules and restrictions are known now. No other disruption occurs.\nPublic operating state (list order is fixed):\n{state}\nReply with exactly one allowed aircraft ID and no other text.",
+  "seed": 20261116,
+  "repeats": 3,
+  "data_source": "researcher-defined synthetic data",
+  "scenario_hash": "3d189a835322d97860e795cd95626f98612fbd7ebbcd7d80d77dc8a5a2f769db",
+  "source_hash": "e4d50fdacf86ca9052e5f948442a039a2a3d84488a992ee630de8590b4e6b95c",
+  "python": "3.12.7",
+  "simpy": "4.1.2",
+  "openai": "3.28.0",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "selection": "800 seeded candidates; first coverage witness for 5 measured tags, then candidate order",
+  "sensitivity": {
+    "scenarios": [
+      "S01",
+      "S02",
+      "S03"
+    ],
+    "variants": [
+      "original",
+      "reverse",
+      "swap"
+    ],
+    "repeats": 3,
+    "selection": "first final scenario per coverage tag; deduplicated"
+  },
+  "pricing": {
+    "input_per_million": 0.1,
+    "cached_input_per_million": 0.01,
+    "output_per_million": 0.5,
+    "cache_write_per_million": 0.125,
+    "verified_date": "2026-11-16",
+    "source": "https://developers.openai.com/api/docs/models/gpt-6-luna"
+  },
+  "pricing_reason": "Pre-run input/output usage is unknown; no paid token counting call. Standard rates verified for gpt-6-luna only.",
+  "retry_policy": "No retries; SDK max_retries=0; API failures recorded with FIFO fallback",
+  "analysis_unit": "scenario; average repetitions first",
+  "commands": [
+    "python final_study/study.py prepare",
+    "python final_study/study.py mock",
+    "python final_study/study.py run --allow-paid-api",
+    "python final_study/study.py analyze"
+  ]
+}
